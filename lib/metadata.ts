@@ -4,6 +4,12 @@ import { siteCopy, siteSettings } from "@/data/site";
 import { defaultLocale, localizePath, locales, type Locale } from "@/lib/i18n";
 
 const siteUrl = siteSettings.siteUrl;
+export const siteIcons: NonNullable<Metadata["icons"]> = {
+  icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  shortcut: "/favicon.ico",
+  apple: [{ url: "/favicon.png", type: "image/png", sizes: "512x512" }],
+};
+
 const ogLocaleMap: Record<Locale, string> = {
   es: "es_ES",
   en: "en_US",
@@ -38,6 +44,7 @@ export function createMetadata({
 
   return {
     metadataBase: getMetadataBase(),
+    icons: siteIcons,
     title: {
       absolute: title,
     },
