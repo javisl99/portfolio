@@ -5,9 +5,9 @@ import { defaultLocale, localizePath, locales, type Locale } from "@/lib/i18n";
 
 const siteUrl = siteSettings.siteUrl;
 export const siteIcons: NonNullable<Metadata["icons"]> = {
-  icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  icon: [{ url: "/estrato.svg", type: "image/svg+xml" }],
   shortcut: "/favicon.ico",
-  apple: [{ url: "/favicon.png", type: "image/png", sizes: "512x512" }],
+  apple: [{ url: "/estrato-apple.png", type: "image/png", sizes: "180x180" }],
 };
 
 const ogLocaleMap: Record<Locale, string> = {

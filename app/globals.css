@@ -32,7 +32,8 @@
   --glow-electric: var(--glow-electric-token);
 }
 
-:root {
+:root,
+.legacy-brand {
   --background: #08090d;
   --surface: #0f1320;
   --surface-elevated: #151a2e;

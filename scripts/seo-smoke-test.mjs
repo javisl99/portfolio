@@ -60,7 +60,9 @@ for (const locale of ["es", "en"]) {
     const response = await fetchWithoutRedirect(`/${locale}/cv`);
 
     assert.equal(response.status, 308);
-    assert.match(response.headers.get("location") ?? "", /\.pdf$/);
+    const destination = new URL(response.headers.get("location") ?? "", baseUrl);
+    assert.equal(destination.origin, new URL(baseUrl).origin);
+    assert.equal(destination.pathname, `/cv/Javier-Sanchez-Lancha-CV-${locale.toUpperCase()}.pdf`);
   });
 
   await check(`/${locale} exposes reachable social images`, async () => {
@@ -114,7 +116,10 @@ await check("the sitemap declares language alternates without unreliable lastmod
   assert.doesNotMatch(sitemap, /<lastmod>/);
 
   sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(sitemapUrls.length, 18);
+  assert.equal(sitemapUrls.length, 20);
+  for (const locale of ["es", "en"]) {
+    assert.ok(sitemapUrls.some((url) => new URL(url).pathname === `/${locale}/stack`));
+  }
 });
 
 await check("every sitemap page is indexable and self-canonical", async () => {

@@ -1,14 +1,13 @@
+import { CalendarDays } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { ExperienceSnapshotGrid } from "@/components/sections/experience-snapshot-grid";
-import { ProfessionalValueGrid } from "@/components/sections/professional-value-grid";
-import { PageHero } from "@/components/ui/page-hero";
-import { RecruiterScanCard } from "@/components/ui/recruiter-scan-card";
-import { Section } from "@/components/ui/section";
+import { CvLink, PageIntro, TextLink } from "@/components/ui/portfolio";
+import { experienceEntries } from "@/data/experience";
+import { projectSlugs } from "@/data/portfolio";
 import { siteCopy } from "@/data/site";
+import { isLocale, localizePath, type Locale } from "@/lib/i18n";
 import { createMetadata } from "@/lib/metadata";
-import { isLocale, type Locale } from "@/lib/i18n";
 
 export async function generateMetadata({
   params,
@@ -33,54 +32,57 @@ export async function generateMetadata({
   });
 }
 
-export default async function ExperiencePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale: rawLocale } = await params;
+const highlights: Record<string, { responsibilities: number[]; project?: { slug: string; name: string } }> = {
+  "stratesys-enterprise-platforms": {
+    responsibilities: [1, 2, 3],
+    project: { slug: projectSlugs.buildingCenter, name: "BuildingCenter" },
+  },
+  "minsait-sap-commerce-cloud": {
+    responsibilities: [2, 3, 5],
+    project: { slug: projectSlugs.claro, name: "Claro Perú" },
+  },
+  "stratesys-junior-sap-commerce-cloud": { responsibilities: [1, 3] },
+  "accenture-application-development-associate": {
+    responsibilities: [1, 2],
+    project: { slug: projectSlugs.airbus, name: "Airbus" },
+  },
+};
 
-  if (!isLocale(rawLocale)) {
-    notFound();
-  }
-
-  const locale = rawLocale as Locale;
-  const copy = siteCopy[locale];
-  const page = copy.pages.experience;
+export default async function ExperiencePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const es = locale === "es";
 
   return (
-    <>
-      <PageHero
-        eyebrow={page.eyebrow}
-        intro={page.intro}
-        introClassName="max-w-2xl sm:text-[1.1rem] sm:leading-8"
-        panelClassName="border-white/8 bg-[linear-gradient(180deg,rgba(11,18,32,0.82),rgba(7,12,24,0.9))]"
-        title={page.title}
-      >
-        <RecruiterScanCard bullets={page.scanBullets} description={page.scanBody} eyebrow={page.scanTitle} title={locale === "es" ? "Lectura rápida" : "Quick read"} />
-      </PageHero>
-
-      <Section
-        align="center"
-        description={
-          locale === "es"
-            ? "Cada etapa añade un tipo de responsabilidad distinto: base funcional, backend commerce y trabajo más cercano a producción."
-            : "Each stage adds a different layer of responsibility: functional foundations, commerce backend work, and a stronger production-facing stage."
-        }
-        eyebrow={locale === "es" ? "Etapas" : "Stages"}
-        title={locale === "es" ? "Recorrido profesional y responsabilidades por etapa" : "Professional path and responsibilities by stage"}
-      >
-        <ExperienceSnapshotGrid locale={locale} />
-      </Section>
-
-      <Section
-        align="center"
-        description={page.valueDescription}
-        eyebrow={page.valueEyebrow}
-        title={page.valueTitle}
-      >
-        <ProfessionalValueGrid items={page.valueItems} locale={locale} />
-      </Section>
-    </>
+    <div className="estrato-subpage">
+      <PageIntro title={es ? "Experiencia profesional" : "Professional experience"}>
+        <CvLink locale={locale} />
+      </PageIntro>
+      <div className="estrato-section estrato-content-band">
+        <ol className="estrato-wrap estrato-timeline">
+          {experienceEntries.map((entry) => {
+            const highlight = highlights[entry.id];
+            const responsibilities = highlight?.responsibilities.map((index) => entry.responsibilities[index]) ?? entry.responsibilities;
+            const project = highlight?.project;
+            return (
+              <li className="estrato-experience-card" id={entry.id} key={entry.id}>
+                <div className="estrato-experience-company">
+                  <h2>{entry.company}</h2>
+                  <p className="estrato-experience-period"><CalendarDays aria-hidden="true" size={16} />{entry.period[locale]}</p>
+                </div>
+                <div className="estrato-experience-details">
+                  <h3>{entry.title[locale]}</h3>
+                  <p>{entry.description[locale]}</p>
+                  <ul>
+                    {responsibilities.map((item) => <li key={item.en}>{item[locale]}</li>)}
+                  </ul>
+                  {project && <TextLink href={localizePath(locale, `/projects/${project.slug}`)} icon="eye">{es ? "Ver" : "View"} {project.name}</TextLink>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </div>
   );
 }

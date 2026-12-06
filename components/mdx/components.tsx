@@ -1,11 +1,17 @@
 import Link from "next/link";
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 import { ProjectShowcase } from "@/components/mdx/project-showcase";
 import { cn } from "@/lib/utils";
 
 export const mdxComponents = {
   ProjectShowcase,
+  CaseSection: ({ title, variant, children }: { title: string; variant?: "context" | "contribution"; children: ReactNode }) => (
+    <section className="estrato-case-section" data-variant={variant}>
+      <h2>{title}</h2>
+      {children}
+    </section>
+  ),
   h2: (props: ComponentPropsWithoutRef<"h2">) => (
     <div className="mt-12 flex items-center gap-4">
       <h2 className="text-2xl font-black tracking-tight text-ink" {...props} />

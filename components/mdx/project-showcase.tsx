@@ -31,41 +31,51 @@ export function ProjectShowcase({ locale }: ProjectShowcaseProps) {
   const content = copy[locale];
 
   return (
-    <figure className="my-10 overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-b from-[#11172a] to-[#090d18] p-4 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)] sm:p-6">
+    <figure className="my-10 overflow-hidden rounded-lg border border-line bg-surface p-4 sm:p-6">
       <figcaption className="mb-5 sm:max-w-2xl">
-        <p className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.18em] text-indigo-300">
+        <p className="text-xs font-semibold text-accent">
           {content.label}
         </p>
-        <h3 className="mt-2 text-xl font-black tracking-tight text-white sm:text-2xl">{content.title}</h3>
-        <p className="mt-2 text-sm leading-6 text-slate-300 sm:text-base sm:leading-7">{content.description}</p>
+        <h3 className="mt-2 text-xl font-black tracking-tight text-ink sm:text-2xl">{content.title}</h3>
+        <p className="mt-2 text-sm leading-6 text-muted sm:text-base sm:leading-7">{content.description}</p>
       </figcaption>
 
-      <div className="relative pb-8 sm:pr-[17%] sm:pb-10">
-        <div className="overflow-hidden rounded-[1.2rem] border border-white/10 bg-slate-950 shadow-2xl">
+      <div className="relative grid gap-5 pb-8 lg:block lg:pr-[17%] lg:pb-10">
+        <a
+          className="block cursor-zoom-in overflow-hidden rounded-[1.2rem] border border-white/10 bg-slate-950 shadow-2xl"
+          href="/images/projects/flecha-extreme/payments-desktop.png"
+          rel="noreferrer"
+          target="_blank"
+        >
           <Image
             alt={content.desktopAlt}
             className="h-auto w-full"
             height={960}
             loading="eager"
-            sizes="(min-width: 1024px) 720px, 90vw"
+            sizes="(min-width: 1300px) 930px, (min-width: 1024px) 72vw, 90vw"
             src="/images/projects/flecha-extreme/payments-desktop.png"
             width={1440}
           />
-        </div>
+        </a>
 
-        <div className="mx-auto -mt-4 w-[46%] overflow-hidden rounded-[1.35rem] border border-white/15 bg-slate-950 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.95)] sm:absolute sm:-bottom-1 sm:right-0 sm:mt-0 sm:w-[23%]">
+        <a
+          className="mx-auto block w-full max-w-[17rem] cursor-zoom-in overflow-hidden rounded-[1.35rem] border border-white/15 bg-slate-950 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.95)] lg:absolute lg:-bottom-1 lg:right-0 lg:w-[23%] lg:max-w-none"
+          href="/images/projects/flecha-extreme/payments-mobile.png"
+          rel="noreferrer"
+          target="_blank"
+        >
           <Image
             alt={content.mobileAlt}
             className="h-auto w-full"
             height={844}
-            sizes="(min-width: 640px) 180px, 42vw"
+            sizes="(min-width: 1300px) 270px, (min-width: 1024px) 21vw, (min-width: 375px) 272px, 80vw"
             src="/images/projects/flecha-extreme/payments-mobile.png"
             width={390}
           />
-        </div>
+        </a>
       </div>
 
-      <div className="mt-4 border-t border-white/8 pt-3.5">
+      <div className="mt-4 border-t border-line pt-3.5">
         <InfoDisclaimer>{content.note}</InfoDisclaimer>
       </div>
     </figure>

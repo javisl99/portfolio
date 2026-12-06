@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ProjectDetailCta } from "@/components/sections/project-detail-cta";
-import { Container } from "@/components/ui/container";
-import { PageHero } from "@/components/ui/page-hero";
+import { ArrowUpRight } from "lucide-react";
+
+import { PageIntro, TextLink } from "@/components/ui/portfolio";
+import { portfolioCopy, projectSlugs } from "@/data/portfolio";
 import { buildUrl, createMetadata } from "@/lib/metadata";
 import { isLocale, localizePath, type Locale } from "@/lib/i18n";
 
@@ -100,144 +100,59 @@ export default async function ProjectDetailPage({
     about: [project.role, project.employer, project.client, project.domain].filter(Boolean),
   };
 
+  const es = locale === "es";
+  const copy = portfolioCopy[locale];
+  const personal = project.category === "personal";
+  const projectName = project.title.split(": ")[0];
+
   return (
-    <>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbStructuredData),
-        }}
-        type="application/ld+json"
-      />
-      <script
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(projectStructuredData),
-        }}
-        type="application/ld+json"
-      />
-      <Container className="pt-3 sm:pt-8">
-        <nav aria-label={locale === "es" ? "Ruta de navegación" : "Breadcrumb"} className="mb-0.5">
-          <ol className="flex flex-wrap items-center gap-1 text-[0.72rem] text-muted sm:gap-2 sm:text-sm">
-            <li>
-              <Link className="transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href={localizePath(locale)}>
-                {locale === "es" ? "Inicio" : "Home"}
-              </Link>
-            </li>
-            <li aria-hidden="true" className="text-slate-500">
-              /
-            </li>
-            <li>
-              <Link
-                className="transition hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                href={localizePath(locale, "/projects")}
-              >
-                {locale === "es" ? "Proyectos" : "Projects"}
-              </Link>
-            </li>
-            <li aria-hidden="true" className="text-slate-500">
-              /
-            </li>
-            <li aria-current="page" className="text-ink">
-              {project.title}
-            </li>
-          </ol>
-        </nav>
-      </Container>
-
-      <PageHero
-        className="py-6 sm:py-14"
-        eyebrow={project.role}
+    <div className="estrato-subpage estrato-case-page" data-project={project.slug}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(projectStructuredData) }} />
+      <PageIntro
+        actions={project.slug === projectSlugs.flecha && (
+          <div className="estrato-case-actions">
+            <a className="estrato-button estrato-primary" href="https://flechaextreme.netlify.app/demo">
+              {es ? "Probar demo" : "Try the demo"}<ArrowUpRight aria-hidden="true" size={16} />
+            </a>
+            <a className="estrato-button" href="https://github.com/javisl99/flecha-extreme">
+              {es ? "Ver código" : "View source"}<ArrowUpRight aria-hidden="true" size={16} />
+            </a>
+          </div>
+        )}
+        backLink={{ href: localizePath(locale, "/projects"), label: es ? "Volver a proyectos" : "Back to projects" }}
         intro={project.summary}
-        introClassName="max-w-2xl text-[0.98rem] sm:text-[1.05rem] sm:leading-8"
-        panelClassName="border-white/8 bg-[linear-gradient(180deg,rgba(11,18,32,0.84),rgba(7,12,24,0.92))]"
-        title={project.title}
-        titleClassName="text-[2.15rem] sm:text-5xl lg:text-6xl"
+        title={projectName}
       >
-        <div className="space-y-4">
-          <div>
-            <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.22em] text-[#9fbeff]">
-              {locale === "es" ? "Ficha rápida" : "Quick profile"}
-            </p>
-            <div className="mt-2.5 grid gap-2 text-sm text-slate-200 sm:grid-cols-2">
-              <div className="rounded-[1.15rem] bg-white/[0.04] px-4 py-3">
-                <p className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-slate-400">{locale === "es" ? "Año" : "Year"}</p>
-                <p className="mt-1 font-semibold text-white">{project.year}</p>
-              </div>
-              <div className="rounded-[1.15rem] bg-white/[0.04] px-4 py-3">
-                <p className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-slate-400">{locale === "es" ? "Empresa" : "Employer"}</p>
-                <p className="mt-1 font-semibold text-white">{project.employer}</p>
-              </div>
-              <div className="rounded-[1.15rem] bg-white/[0.04] px-4 py-3">
-                <p className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-slate-400">{locale === "es" ? "Cliente" : "Client"}</p>
-                <p className="mt-1 font-semibold text-white">{project.client ?? project.domain}</p>
-              </div>
-              <div className="rounded-[1.15rem] bg-white/[0.04] px-4 py-3">
-                <p className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-slate-400">{locale === "es" ? "Stack" : "Stack"}</p>
-                <p className="mt-1 font-semibold text-white">{project.stack.slice(0, 3).join(" · ")}</p>
-              </div>
+        <aside className="estrato-case-info">
+          <h2>{personal ? copy.personal : copy.professional}</h2>
+          <dl>
+            <div className="estrato-case-info-wide"><dt>{es ? "Rol" : "Role"}</dt><dd>{project.role}</dd></div>
+            {!personal && <div><dt>{es ? "Empresa" : "Employer"}</dt><dd>{project.employer}</dd></div>}
+            {!personal && project.client && <div><dt>{es ? "Cliente" : "Client"}</dt><dd>{project.client}</dd></div>}
+            <div><dt>{es ? "Año de referencia" : "Case study year"}</dt><dd>{project.year}</dd></div>
+            <div className="estrato-case-info-wide">
+              <dt>Stack</dt>
+              <dd>
+                <ul className="estrato-case-stack">
+                  {project.stack.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </dd>
             </div>
-          </div>
-          <div className="rounded-[1.25rem] border border-[#60a5fa]/16 bg-[linear-gradient(135deg,rgba(18,39,82,0.9),rgba(24,35,76,0.94))] p-4">
-            <p className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-[#bcd1ff]">
-              {locale === "es" ? "Qué evaluaría un recruiter aquí" : "What a recruiter can assess here"}
-            </p>
-            <p className="mt-2 text-sm leading-6 text-white sm:leading-7">{project.signal}</p>
-          </div>
+          </dl>
+        </aside>
+      </PageIntro>
+
+      <div className="estrato-section estrato-content-band">
+        <article className="estrato-wrap estrato-case-content">
+          {project.content}
+        </article>
+      </div>
+      <div className="estrato-case-next estrato-support-band">
+        <div className="estrato-wrap">
+          <TextLink href={localizePath(locale, "/projects")} icon="eye">{copy.more}</TextLink>
         </div>
-      </PageHero>
-
-      <Container className="pb-20 sm:pb-28">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <article className="rounded-[2rem] border border-white/8 bg-gradient-to-b from-[#14192b]/85 to-[#0b0e1a]/98 p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-25px_rgba(0,0,0,0.9)] sm:p-9">
-            <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <section className="rounded-xl border border-white/6 bg-white/[0.02] p-4">
-                <p className="font-mono text-[0.66rem] font-bold uppercase tracking-wider text-indigo-400">
-                  {locale === "es" ? "Problema" : "Problem"}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.stakes}</p>
-              </section>
-              <section className="rounded-xl border border-white/6 bg-white/[0.02] p-4">
-                <p className="font-mono text-[0.66rem] font-bold uppercase tracking-wider text-indigo-400">
-                  {locale === "es" ? "Contribución" : "Contribution"}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.contribution}</p>
-              </section>
-              <section className="rounded-xl border border-white/6 bg-white/[0.02] p-4">
-                <p className="font-mono text-[0.66rem] font-bold uppercase tracking-wider text-indigo-400">
-                  {locale === "es" ? "Resultado" : "Outcome"}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.outcome}</p>
-              </section>
-              <section className="rounded-xl border border-white/6 bg-white/[0.02] p-4">
-                <p className="font-mono text-[0.66rem] font-bold uppercase tracking-wider text-indigo-400">
-                  {locale === "es" ? "Dominio" : "Domain"}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.domain}</p>
-              </section>
-            </div>
-
-            <div className="space-y-6 text-slate-200">
-              {project.content}
-            </div>
-
-            <ProjectDetailCta className="mt-10" locale={locale} />
-          </article>
-
-          <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-            <div className="rounded-[1.8rem] border border-white/8 bg-gradient-to-b from-[#14192b]/80 to-[#0c0f1c]/95 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_45px_-20px_rgba(0,0,0,0.85)]">
-              <p className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-indigo-400">
-                {locale === "es" ? "Stack técnico" : "Technical stack"}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.stack.map((item) => (
-                  <span className="rounded-md border border-white/8 bg-white/[0.04] px-3 py-1.5 font-mono text-[0.68rem] text-slate-200" key={item}>
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </aside>
-        </div>
-      </Container>
-    </>
+      </div>
+    </div>
   );
 }
