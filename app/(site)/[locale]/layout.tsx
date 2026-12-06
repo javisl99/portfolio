@@ -2,20 +2,23 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
-import { manrope, spaceGrotesk } from "@/lib/fonts";
+import { inter, manrope, spaceGrotesk } from "@/lib/fonts";
 
 import "../../globals.css";
+import "../../estrato.css";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
+import { PageContent } from "@/components/layout/page-content";
+import { PortfolioHeader } from "@/components/layout/portfolio-header";
 import { siteCopy } from "@/data/site";
 import { createMetadata } from "@/lib/metadata";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { restorePortfolioTheme } from "@/lib/portfolio-theme";
 
 export const viewport: Viewport = {
-  themeColor: "#030712",
+  themeColor: "#F7F6F2",
 };
 
 const shouldRenderSpeedInsights = process.env.VERCEL === "1";
@@ -61,14 +64,15 @@ export default async function LocaleLayout({
 
   const locale = rawLocale as Locale;
   return (
-    <html className={`${manrope.variable} ${spaceGrotesk.variable}`} lang={locale}>
-      <body>
-        <Header locale={locale} />
-        <div className="content-shell pt-[4.25rem] sm:pt-20">
-          <main className="pb-24 md:pb-0">{children}</main>
-          <Footer locale={locale} />
-        </div>
-        <Analytics />
+    <html className={`${inter.variable} ${manrope.variable} ${spaceGrotesk.variable}`} lang={locale} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restorePortfolioTheme }} />
+      </head>
+      <body className="estrato">
+        <PortfolioHeader locale={locale} />
+        <PageContent>{children}</PageContent>
+        <Footer locale={locale} />
+        {shouldRenderSpeedInsights ? <Analytics /> : null}
         {shouldRenderSpeedInsights ? <SpeedInsights /> : null}
       </body>
     </html>

@@ -25,7 +25,7 @@ function getProjectEntry(locale: Locale, slug: string) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticPaths = ["", "/experience", "/projects", "/about", "/contact"];
+  const staticPaths = ["", "/experience", "/stack", "/projects", "/about", "/contact"];
   const localizedPages = locales.flatMap((locale) =>
     staticPaths.map((currentPath) => {
       const isHome = currentPath === "";

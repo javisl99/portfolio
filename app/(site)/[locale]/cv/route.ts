@@ -2,7 +2,7 @@ import { getCvFilePath } from "@/lib/cv";
 import { isLocale } from "@/lib/i18n";
 
 export async function GET(
-  request: Request,
+  _request: Request,
   { params }: { params: Promise<{ locale: string }> },
 ) {
   const { locale } = await params;
@@ -11,5 +11,8 @@ export async function GET(
     return new Response("Not found", { status: 404 });
   }
 
-  return Response.redirect(new URL(getCvFilePath(locale), request.url), 308);
+  return new Response(null, {
+    status: 308,
+    headers: { Location: getCvFilePath(locale) },
+  });
 }

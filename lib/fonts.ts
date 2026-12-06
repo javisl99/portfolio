@@ -19,3 +19,11 @@ export const spaceGrotesk = localFont({
   display: "swap",
   preload: true,
 });
+
+export const inter = localFont({
+  src: "../app/fonts/inter-latin.woff2",
+  variable: "--font-inter",
+  weight: "400 800",
+  style: "normal",
+  display: "swap",
+});

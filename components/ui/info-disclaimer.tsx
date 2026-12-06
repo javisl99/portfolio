@@ -11,8 +11,8 @@ interface InfoDisclaimerProps {
 export function InfoDisclaimer({ children, className }: InfoDisclaimerProps) {
   return (
     <div className={cn("flex items-start gap-3", className)}>
-      <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" strokeWidth={2} />
-      <p className="text-xs leading-5 text-slate-500">{children}</p>
+      <Info aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-muted" strokeWidth={2} />
+      <p className="text-xs leading-5 text-muted">{children}</p>
     </div>
   );
 }
