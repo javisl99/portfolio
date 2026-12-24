@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Mail, Menu, X } from "lucide-react";
 import { type MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 
 import { ButtonLink } from "@/components/ui/button-link";
@@ -26,11 +27,9 @@ export function MobileMenu({ locale }: MobileMenuProps) {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
-  const lastActiveElementRef = useRef<HTMLElement | null>(null);
   const mobileLanguageLabel = locale === "es" ? "Ver en inglés" : "View in Spanish";
 
   function openMenu() {
-    lastActiveElementRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setMounted(true);
 
     window.requestAnimationFrame(() => {
@@ -43,7 +42,7 @@ export function MobileMenu({ locale }: MobileMenuProps) {
 
     window.setTimeout(() => {
       setMounted(false);
-      lastActiveElementRef.current?.focus();
+      triggerRef.current?.focus({ preventScroll: true });
     }, 240);
   }
 
@@ -72,6 +71,13 @@ export function MobileMenu({ locale }: MobileMenuProps) {
     }
 
     const previousOverflow = document.body.style.overflow;
+    const desktop = window.matchMedia("(min-width: 48rem)");
+
+    const handleBreakpointChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        closeMenu();
+      }
+    };
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -125,6 +131,7 @@ export function MobileMenu({ locale }: MobileMenuProps) {
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleEscape);
     window.addEventListener("keydown", handleTab);
+    desktop.addEventListener("change", handleBreakpointChange);
     document.addEventListener("mousedown", handlePointerDown);
     document.addEventListener("touchstart", handlePointerDown);
     window.requestAnimationFrame(() => {
@@ -135,6 +142,7 @@ export function MobileMenu({ locale }: MobileMenuProps) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleEscape);
       window.removeEventListener("keydown", handleTab);
+      desktop.removeEventListener("change", handleBreakpointChange);
       document.removeEventListener("mousedown", handlePointerDown);
       document.removeEventListener("touchstart", handlePointerDown);
     };
@@ -167,18 +175,19 @@ export function MobileMenu({ locale }: MobileMenuProps) {
         </span>
       </button>
 
-      {mounted ? (
+      {mounted ? createPortal(
         <>
           <div
             aria-hidden="true"
-            className={`fixed inset-x-0 bottom-0 top-[4.25rem] z-30 bg-[rgba(2,6,18,0.68)] backdrop-blur-xl transition-opacity duration-180 motion-reduce:transition-none ${
+            className={`fixed inset-x-0 bottom-0 top-[4rem] z-[60] bg-[rgba(2,6,18,0.5)] transition-opacity duration-180 motion-reduce:transition-none sm:top-[4.4rem] md:hidden ${
               open ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
           />
           <div
             aria-hidden={!open}
+            aria-label={locale === "es" ? "Menú de navegación" : "Navigation menu"}
             aria-modal="true"
-            className={`fixed inset-x-0 top-[4.25rem] z-40 border-b border-white/10 bg-[rgba(4,9,20,0.92)] px-5 pb-5 pt-2 shadow-[0_30px_70px_-32px_rgba(2,6,23,0.98)] backdrop-blur-3xl transition-all duration-180 motion-reduce:transition-none ${
+            className={`fixed inset-x-0 top-[4rem] z-[70] max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-white/10 bg-[rgba(4,9,20,0.92)] px-5 pb-5 pt-2 shadow-[0_30px_70px_-32px_rgba(2,6,23,0.98)] backdrop-blur-3xl transition-all duration-180 motion-reduce:transition-none sm:top-[4.4rem] sm:max-h-[calc(100dvh-4.4rem)] md:hidden ${
               open ? "translate-y-0 scale-100 opacity-100 ease-out" : "pointer-events-none -translate-y-2 scale-[0.985] opacity-0 ease-in"
             }`}
             id="mobile-nav-panel"
@@ -234,7 +243,8 @@ export function MobileMenu({ locale }: MobileMenuProps) {
               </div>
             </div>
           </div>
-        </>
+        </>,
+        document.body,
       ) : null}
     </div>
   );
