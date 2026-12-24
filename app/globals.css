@@ -166,6 +166,19 @@ button {
 .content-shell {
   position: relative;
   overflow-x: clip;
+  transition: filter 180ms ease;
+}
+
+@media (width < 48rem) {
+  body:has(#mobile-nav-panel[aria-hidden="false"]) .content-shell {
+    filter: blur(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-shell {
+    transition: none;
+  }
 }
 
 .tech-grid-bg {
