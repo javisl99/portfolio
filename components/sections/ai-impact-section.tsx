@@ -5,7 +5,6 @@ import {
   FileSearch,
   FileText,
   Gauge,
-  Rocket,
   ShieldCheck,
   SquareTerminal,
 } from "lucide-react";
@@ -98,7 +97,7 @@ const workflowCopy = {
         icon: SquareTerminal,
         number: 4,
         title: "Pruebas locales",
-        body: "Valido hipótesis con tests y revisión del código.",
+        body: "Compruebo las hipótesis con pruebas funcionales manuales en local.",
         accent: "green",
       },
       {
@@ -109,10 +108,10 @@ const workflowCopy = {
         accent: "green",
       },
       {
-        icon: Rocket,
+        icon: ArrowRight,
         number: 6,
-        title: "Decisión y entrega",
-        body: "Tomo la decisión final y despliego la solución.",
+        title: "Entrega a QA",
+        body: "Entrego el cambio validado al equipo funcional de QA.",
         accent: "green",
       },
     ] satisfies WorkflowStep[],
@@ -121,7 +120,7 @@ const workflowCopy = {
       "Apoya el análisis, la búsqueda de información y la generación de opciones en tareas cognitivas y repetitivas.",
     ownerTitle: "Yo = Responsable",
     ownerBody:
-      "Decido, valido, pruebo y asumo la responsabilidad técnica y del impacto en producción.",
+      "Decido, implemento y valido funcionalmente en local antes de entregar a QA.",
     metricsEyebrow: "Impacto en el día a día",
   },
   en: {
@@ -153,7 +152,7 @@ const workflowCopy = {
         icon: SquareTerminal,
         number: 4,
         title: "Local testing",
-        body: "I validate hypotheses with tests and code review.",
+        body: "I check hypotheses through manual functional testing locally.",
         accent: "green",
       },
       {
@@ -164,10 +163,10 @@ const workflowCopy = {
         accent: "green",
       },
       {
-        icon: Rocket,
+        icon: ArrowRight,
         number: 6,
-        title: "Decision and delivery",
-        body: "I make the final decision and deploy the solution.",
+        title: "QA handoff",
+        body: "I hand the validated change to the functional QA team.",
         accent: "green",
       },
     ] satisfies WorkflowStep[],
@@ -176,7 +175,7 @@ const workflowCopy = {
       "It supports analysis, information lookup, and option generation across cognitive and repetitive tasks.",
     ownerTitle: "I = Responsible",
     ownerBody:
-      "I decide, validate, test, and own the technical outcome and the production impact.",
+      "I make decisions, implement changes and validate them locally before the QA handoff.",
     metricsEyebrow: "Day-to-day impact",
   },
 } as const;
@@ -288,7 +287,7 @@ function MetricRing({ accent, progress, icon: Icon }: { accent: Accent; progress
 }
 
 function getRelativeReduction(before: number, after: number) {
-  return Math.round(((before - after) / before) * 100);
+  return Math.round(((before - after) / before) * 1000) / 10;
 }
 
 export function AIImpactSection({ locale, eyebrow, title, description, context, metrics, metricsNote, note, items }: AIImpactSectionProps) {
@@ -406,7 +405,7 @@ export function AIImpactSection({ locale, eyebrow, title, description, context, 
                         <div>
                           <p className="font-mono text-[0.64rem] font-bold uppercase tracking-[0.18em] text-purple-300">{metric.title[locale]}</p>
                           <h3 className="value-appear mt-2 text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl">
-                            <MetricCounter className="inline-block tabular-nums" locale={locale} target={relativeReduction} />{" "}{metric.highlight[locale]}
+                            <MetricCounter className="inline-block tabular-nums" decimals={1} locale={locale} target={relativeReduction} />{" "}{metric.highlight[locale]}
                           </h3>
                         </div>
                       </div>
@@ -415,8 +414,8 @@ export function AIImpactSection({ locale, eyebrow, title, description, context, 
                         <div className="ai-animate rounded-xl border border-white/8 bg-white/[0.025] p-4 sm:p-5" style={{ animationDelay: "0.2s" }}>
                           <p className="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">{metric.beforeLabel[locale]}</p>
                           <MetricCounter className="value-appear mt-3 block text-3xl font-black tabular-nums tracking-tight text-slate-100" decimals={1} locale={locale} target={metric.beforeValue} />
-                          <p className="mt-1 text-xs text-slate-400">{locale === "es" ? "de la estimación original" : "of the original estimate"}</p>
-                          <p className="mt-1 text-sm text-slate-400">n = {metric.beforeCount} {locale === "es" ? "tarjetas" : "tickets"}</p>
+                          <p className="mt-1 text-xs text-slate-400">{locale === "es" ? "del esfuerzo estimado" : "of estimated effort"}</p>
+                          <p className="mt-1 text-sm text-slate-400">n = {metric.beforeCount} {locale === "es" ? "tareas" : "tasks"}</p>
                           <div aria-hidden="true" className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10">
                             <span className="metric-progress-fill block h-full rounded-full bg-slate-400" style={{ width: `${metric.beforeValue}%` }} />
                           </div>
@@ -424,8 +423,8 @@ export function AIImpactSection({ locale, eyebrow, title, description, context, 
                         <div className="ai-animate rounded-xl border border-indigo-400/20 bg-indigo-500/[0.06] p-4 sm:p-5" style={{ animationDelay: "0.4s" }}>
                           <p className="font-mono text-xs font-bold uppercase tracking-wider text-indigo-200">{metric.afterLabel[locale]}</p>
                           <MetricCounter className="value-appear mt-3 block text-3xl font-black tabular-nums tracking-tight text-white" decimals={1} locale={locale} target={metric.afterValue} />
-                          <p className="mt-1 text-xs text-slate-300">{locale === "es" ? "de la estimación original" : "of the original estimate"}</p>
-                          <p className="mt-1 text-sm text-slate-300">n = {metric.afterCount} {locale === "es" ? "tarjetas" : "tickets"}</p>
+                          <p className="mt-1 text-xs text-slate-300">{locale === "es" ? "del esfuerzo estimado" : "of estimated effort"}</p>
+                          <p className="mt-1 text-sm text-slate-300">n = {metric.afterCount} {locale === "es" ? "tareas" : "tasks"}</p>
                           <div aria-hidden="true" className="mt-4 h-1.5 overflow-hidden rounded-full bg-indigo-200/10">
                             <span className="metric-progress-fill block h-full rounded-full bg-indigo-300" style={{ width: `${metric.afterValue}%` }} />
                           </div>

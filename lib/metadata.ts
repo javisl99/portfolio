@@ -95,8 +95,10 @@ function getPersonEntity(locale: Locale) {
     description: siteCopy[locale].metadata.defaultDescription,
     knowsAbout: [
       "Java",
-      "Spring",
+      "Spring Framework",
+      "Spring MVC",
       "REST APIs",
+      "SOAP",
       "SQL",
       "SAP Commerce Cloud",
       "Backend Engineering",

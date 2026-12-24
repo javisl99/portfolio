@@ -43,31 +43,11 @@ export function ExperienceSnapshotGrid({ locale, variant = "full" }: ExperienceS
     }, 240);
   }
 
-  function getStageSignals(entry: ExperienceEntry) {
-    const stack = entry.stack.join(" ").toLowerCase();
-    const responsibilities = entry.responsibilities.map((item) => item[locale].toLowerCase()).join(" ");
-    const context = entry.context[locale].toLowerCase();
-    const source = `${stack} ${responsibilities} ${context}`;
-    const catalog = [
-      { es: "Producción", en: "Production", match: ["producción", "production"] },
-      { es: "Integraciones", en: "Integrations", match: ["integraciones", "integrations"] },
-      { es: "APIs REST", en: "REST APIs", match: ["api", "rest"] },
-      { es: "SQL", en: "SQL", match: ["sql", "oracle", "flexiblesearch"] },
-      { es: "Jobs", en: "Jobs", match: ["jobs", "batch"] },
-      { es: "Interceptors", en: "Interceptors", match: ["interceptors"] },
-      { es: "Validators", en: "Validators", match: ["validators"] },
-      { es: "Backoffice", en: "Backoffice", match: ["backoffice"] },
-      { es: "QA / negocio / cliente", en: "QA / business / client", match: ["qa", "negocio", "business", "cliente", "client"] },
-    ];
-
-    return catalog.filter((item) => item.match.some((keyword) => source.includes(keyword))).slice(0, 4).map((item) => item[locale]);
-  }
-
   if (variant === "compact") {
     return (
       <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-2 xl:grid-cols-4">
         {experienceEntries.map((entry, index) => {
-          const stageSignals = getStageSignals(entry).slice(0, 3);
+          const stageSignals = entry.signals.map((signal) => signal[locale]);
           const Icon = experienceIcons[index % experienceIcons.length];
           const accent = experienceAccentStyles[index % experienceAccentStyles.length];
 
@@ -88,6 +68,7 @@ export function ExperienceSnapshotGrid({ locale, variant = "full" }: ExperienceS
                   </span>
                   <h3 className="text-lg font-black leading-tight tracking-tight text-white group-hover:text-indigo-200">{entry.company}</h3>
                 </div>
+                <p className="mt-2 text-xs text-slate-400">{entry.subtitle[locale]}</p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{entry.cardImpact[locale]}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {stageSignals.map((item) => (
@@ -112,7 +93,7 @@ export function ExperienceSnapshotGrid({ locale, variant = "full" }: ExperienceS
     <>
       <div className="grid gap-6 md:grid-cols-2">
         {experienceEntries.map((entry, index) => {
-          const stageSignals = getStageSignals(entry).slice(0, 3);
+          const stageSignals = entry.signals.map((signal) => signal[locale]);
           const Icon = experienceIcons[index % experienceIcons.length];
           const accent = experienceAccentStyles[index % experienceAccentStyles.length];
 

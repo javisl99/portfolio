@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
 
 import { siteSettings } from "@/data/site";
+import type { Locale } from "@/lib/i18n";
 
 export const socialImageAlt = "Javier Sánchez Lancha | Backend Software Engineer";
 export const socialImageSize = {
@@ -60,7 +61,7 @@ function Token({ children, color }: { children: ReactNode; color: string }) {
   return <span style={{ color }}>{children}</span>;
 }
 
-export function renderSocialImage() {
+export function renderSocialImage(locale: Locale) {
   return new ImageResponse(
     (
       <div
@@ -113,7 +114,7 @@ export function renderSocialImage() {
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, color: "#4ade80", fontSize: 15, fontWeight: 700, letterSpacing: "0.08em" }}>
               <span style={{ width: 12, height: 12, borderRadius: 999, backgroundColor: "#22c55e" }} />
-              ACTIVIDAD
+              {locale === "es" ? "PERFIL" : "PROFILE"}
             </div>
           </div>
 
@@ -152,10 +153,10 @@ export function renderSocialImage() {
                   Profile.json
                 </div>
                 <div style={{ display: "flex", width: 220, alignItems: "center", justifyContent: "center", color: "#94a3b8", fontSize: 17 }}>
-                  Telemetry
+                  {locale === "es" ? "Evidencias" : "Evidence"}
                 </div>
                 <div style={{ display: "flex", width: 220, alignItems: "center", justifyContent: "center", color: "#94a3b8", fontSize: 17 }}>
-                  Live Logs
+                  {locale === "es" ? "Casos" : "Cases"}
                 </div>
               </div>
 
@@ -174,7 +175,7 @@ export function renderSocialImage() {
                     fontSize: 15,
                   }}
                 >
-                  <CodeLine number="1"><Token color="#64748b">{"// Backend profile + delivery evidence"}</Token></CodeLine>
+                  <CodeLine number="1"><Token color="#64748b">{locale === "es" ? "Perfil backend · Java y Spring" : "Backend profile · Java & Spring"}</Token></CodeLine>
                   <CodeLine number="2"><Token color="#f3f7ff">&#123;</Token></CodeLine>
                   <CodeLine number="3">
                     <Token color="#a78bfa">&quot;engineer&quot;</Token>: <Token color="#38bdf8">&quot;{siteSettings.name}&quot;</Token>,
@@ -183,20 +184,20 @@ export function renderSocialImage() {
                     <Token color="#a78bfa">&quot;role&quot;</Token>: <Token color="#38bdf8">&quot;{siteSettings.schemaRole}&quot;</Token>,
                   </CodeLine>
                   <CodeLine number="5">
-                    <Token color="#a78bfa">&quot;coreStack&quot;</Token>: [<Token color="#fbbf24">&quot;Java 17+&quot;, &quot;Spring Boot&quot;, &quot;SAP Commerce Cloud&quot;, &quot;REST APIs&quot;</Token>],
+                    <Token color="#a78bfa">&quot;coreStack&quot;</Token>: [<Token color="#fbbf24">&quot;Java 17&quot;, &quot;Spring Framework&quot;, &quot;Spring MVC&quot;</Token>],
                   </CodeLine>
                   <CodeLine number="6">
-                    <Token color="#a78bfa">&quot;architecture&quot;</Token>: <Token color="#fbbf24">&quot;Hexagonal &amp; Domain-Driven (DDD)&quot;</Token>,
+                    <Token color="#a78bfa">&quot;specialization&quot;</Token>: <Token color="#fbbf24">&quot;SAP Commerce Cloud&quot;</Token>,
                   </CodeLine>
                   <CodeLine number="7">
-                    <Token color="#a78bfa">&quot;integration&quot;</Token>: <Token color="#fbbf24">&quot;OCC Extensions, Batch Jobs, Interceptors&quot;</Token>,
+                    <Token color="#a78bfa">&quot;interfaces&quot;</Token>: <Token color="#fbbf24">&quot;REST, SOAP&quot;</Token>,
                   </CodeLine>
                   <CodeLine number="8">
                     <span style={{ display: "flex", alignItems: "center", gap: 8, color: "#4ade80" }}>
                       <svg fill="none" height="16" viewBox="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
                         <path d="M3 8.5L6.2 11.5L13 4.5" stroke="#4ade80" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
                       </svg>
-                      <span>&quot;Listo para entornos de producción críticos&quot;</span>
+                      <span>{locale === "es" ? "Procesamiento por lotes en QA" : "Batch processing in QA"}</span>
                     </span>
                   </CodeLine>
                   <CodeLine number="9"><Token color="#f3f7ff">&#125;</Token></CodeLine>
@@ -219,7 +220,7 @@ export function renderSocialImage() {
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                     <DeliveryIcon />
-                    <span>DELIVERY EVIDENCE</span>
+                    <span>{locale === "es" ? "EVIDENCIA TÉCNICA" : "TECHNICAL EVIDENCE"}</span>
                   </div>
                   <span style={{ color: "#818cf8", fontSize: 34, fontWeight: 400 }}>›</span>
                 </div>

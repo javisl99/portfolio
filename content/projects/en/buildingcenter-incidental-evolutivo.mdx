@@ -1,53 +1,54 @@
 ---
+order: 1
+status: "Production"
+signals: ["Batch processing", "Integrations", "Incidents"]
 title: "BuildingCenter: production backend on SAP Commerce Cloud"
-summary: "Backend work on a live platform, combining feature delivery, incident investigation, and integrations without losing operational stability."
-role: "Backend Software Engineer | Enterprise Platforms"
+summary: "Backend development on a production platform. Five technical cases cover batch processing, data, registration, integrations and troubleshooting."
+role: "Backend Software Engineer"
+domain: "Production real estate platform"
+stakes: "Extend services and investigate incidents on a live platform with existing flows and integrations."
+contribution: "I designed services, data models, business rules, CronJobs and integrations. I estimated small changes and performed manual functional checks locally before the QA handoff."
+outcome: "A QA export run processed about 600,000 records in approximately 35 minutes. An API security fix passed subsequent validation."
+signal: "The cases explain decisions involving memory, persistence, states, integrations and incident investigation."
 employer: "Stratesys"
-client: "CaixaBank Tech"
+client: "BuildingCenter"
 category: "sap-commerce"
-domain: "E-commerce and service platform with production support, complex business logic, and direct client visibility"
 stack:
-  - "Java"
-  - "Spring"
+  - "Java 17"
+  - "Spring Framework"
+  - "Spring MVC"
   - "SAP Commerce Cloud"
+  - "REST"
+  - "SOAP"
   - "SQL"
   - "FlexibleSearch"
-  - "Incident Management"
-stakes: "Keeping a business-critical platform stable while shipping backend changes and investigating production issues with clear functional context."
-contribution: "I worked across backend features, technical analysis, incident ownership, and collaboration with client, QA, and functional teams to keep delivery and stability moving together."
-outcome: "The platform could continue evolving with safer impact analysis and a more structured response to incidents."
-signal: "Shows backend work on an active platform, including incident analysis, cross-team coordination, and decisions with operational impact."
-year: "2025"
+  - "Kibana"
+  - "CronJobs"
+year: "2024"
 featured: true
 locale: "en"
 ---
 
 ## Context
 
-BuildingCenter was not a contained development exercise. It was a live SAP Commerce Cloud platform with real operational pressure, production support, business-sensitive flows, and direct visibility from the client side.
+At Stratesys I work on the BuildingCenter production platform with Java, Spring and SAP Commerce Cloud. I design solutions for existing services and flows, and manually validate changes locally before handing them to the functional QA team.
 
-That meant backend work had to coexist with incidents, existing integrations, functional constraints, and continuous delivery needs.
+## Batch processing and performance
 
-## Problem
+Publication exports were running out of memory. I implemented configurable batches of 1,000 records and bypassed unnecessary interceptors during processing. A QA run processed approximately 600,000 records in 35 minutes. This measurement is from QA and does not establish a percentage improvement.
 
-The challenge was not only to build functionality. The challenge was to do it without losing stability in a platform already running real operations, and to investigate incidents deeply enough to solve the actual problem instead of just closing tickets.
+## Time-on-market history
 
-## What I did
+Calculating time on market required historical data and metrics for other systems. I contributed to a system with service and DAO layers, persistence, data initialization and scheduled calculations. The calculated metrics were exported to ERP and BI systems.
 
-- Built backend functionality with Java, Spring, and SAP Commerce Cloud on top of an already active production platform.
-- Worked on services, data models, jobs, interceptors, validators, integrations, and business logic tied to core platform behavior.
-- Investigated incidents, traced root causes, and contributed to stability improvements instead of treating tickets as isolated issues.
-- Combined Java, Spring, and SQL to diagnose complex problems and reduce analysis time.
-- Collaborated with client, QA, and functional teams to turn incidents and requirements into concrete technical actions.
+## Customer registration and invitations
 
-## Technical stack
+Two portals needed to coordinate invitations and registration with eligibility and expiry rules. I implemented REST endpoints, state tracking, notifications and reporting to represent the progress of the flow.
 
-Java, Spring, SAP Commerce Cloud, SQL, FlexibleSearch, integrations, incident analysis, jobs, interceptors, and validators.
+## Integrations
 
-## Impact
+I worked on REST and SOAP integrations, including paginated SendGrid exports and completion callbacks with correlation identifiers. Investigating pricing discrepancies across systems led to their diagnosis and correction.
 
-This case reflects the kind of backend work I do best today: shipping useful changes on a live platform, investigating incidents with incomplete context, and coordinating technical decisions without losing delivery pace.
+## Reliability and security
 
-## What this shows about my profile
-
-It shows a backend profile that does more than implement features. I can also investigate causes, sustain day-to-day operations, and make technical decisions inside a business platform already running.
+I investigated production incidents using logs, Kibana, SQL and FlexibleSearch to test hypotheses and identify causes. I fixed an API security issue that passed subsequent security validation.

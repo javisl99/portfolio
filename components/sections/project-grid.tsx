@@ -19,31 +19,12 @@ const visuals = [
 ];
 
 export function ProjectGrid({ locale, projects, variant = "full" }: ProjectGridProps) {
-  function getProjectSignals(project: ProjectSummary) {
-    const source = `${project.summary} ${project.stakes} ${project.contribution} ${project.stack.join(" ")} ${project.domain}`.toLowerCase();
-    const catalog = [
-      { es: "Producción", en: "Production", match: ["producción", "production", "incident"] },
-      { es: "Checkout", en: "Checkout", match: ["checkout"] },
-      { es: "Pricing", en: "Pricing", match: ["pricing"] },
-      { es: "Integraciones", en: "Integrations", match: ["integraciones", "integrations"] },
-      { es: "Incidencias", en: "Incidents", match: ["incidencias", "incidents"] },
-      { es: "Greenfield", en: "Greenfield", match: ["greenfield", "desde cero", "from scratch"] },
-      { es: "SQL", en: "SQL", match: ["sql", "oracle"] },
-      { es: "FlexibleSearch", en: "FlexibleSearch", match: ["flexiblesearch"] },
-      { es: "CRM", en: "CRM", match: ["crm"] },
-      { es: "PostgreSQL", en: "PostgreSQL", match: ["postgresql"] },
-      { es: "Seguridad", en: "Security", match: ["rls", "autenticación", "authentication"] },
-    ];
-
-    return catalog.filter((item) => item.match.some((keyword) => source.includes(keyword))).slice(0, 3).map((item) => item[locale]);
-  }
-
   if (variant === "compact") {
     return (
       <div className="grid gap-5 lg:grid-cols-2">
         {projects.map((project) => {
           const projectHref = localizePath(locale, `/projects/${project.slug}`);
-          const projectSignals = getProjectSignals(project);
+          const projectSignals = project.signals;
 
           return (
             <article
@@ -58,7 +39,7 @@ export function ProjectGrid({ locale, projects, variant = "full" }: ProjectGridP
                     {` · ${project.year}`}
                   </p>
                   <span className="rounded-md border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[0.62rem] font-bold text-emerald-400">
-                    {locale === "es" ? "Producción" : "Production"}
+                    {project.status}
                   </span>
                 </div>
 
@@ -88,7 +69,7 @@ export function ProjectGrid({ locale, projects, variant = "full" }: ProjectGridP
                 className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-indigo-300 transition group-hover:translate-x-1 group-hover:text-white motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
                 href={projectHref}
               >
-                {locale === "es" ? "Ver caso de arquitectura" : "View case study"}
+                {locale === "es" ? "Ver caso" : "View case study"}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </article>
@@ -103,7 +84,7 @@ export function ProjectGrid({ locale, projects, variant = "full" }: ProjectGridP
       {projects.map((project, index) => {
         const VisualIcon = visuals[index % visuals.length].icon;
         const projectHref = localizePath(locale, `/projects/${project.slug}`);
-        const projectSignals = getProjectSignals(project);
+        const projectSignals = project.signals;
 
         return (
           <article

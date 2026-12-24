@@ -32,12 +32,12 @@ const archNodes: ArchNode[] = [
       es: ["Logs y trazas", "Reglas de negocio", "Datos afectados", "Criterios funcionales"],
       en: ["Logs and traces", "Business rules", "Affected data", "Functional criteria"],
     },
-    patterns: ["Context mapping", "Impact analysis", "Functional alignment"],
+    patterns: ["Data review", "Impact analysis", "Functional criteria"],
     description: {
       es: "Antes de tocar código, acoto el flujo, los datos afectados y el riesgo funcional para entender qué necesita realmente el sistema.",
       en: "Before touching code, I map the flow, affected data, and functional risk to understand what the system actually needs.",
     },
-    metrics: { es: "Contexto acotado · Riesgo visible", en: "Bounded context · Visible risk" },
+    metrics: { es: "Datos y riesgos revisados", en: "Data and risks reviewed" },
     accent: "border-sky-400/35 bg-sky-500/15 text-sky-300",
   },
   {
@@ -49,7 +49,7 @@ const archNodes: ArchNode[] = [
       es: ["Logs", "SQL / FlexibleSearch", "Debugger", "Comparativa estándar"],
       en: ["Logs", "SQL / FlexibleSearch", "Debugger", "Standard behavior comparison"],
     },
-    patterns: ["Root cause analysis", "Evidence-first debugging", "Hypothesis contrast"],
+    patterns: ["Root cause analysis", "Log analysis", "Hypothesis checks"],
     description: {
       es: "Comparo síntomas, evidencias y comportamiento esperado antes de elegir una causa raíz o proponer un cambio.",
       en: "I compare symptoms, evidence, and expected behavior before choosing a root cause or proposing a change.",
@@ -66,7 +66,7 @@ const archNodes: ArchNode[] = [
       es: ["Java", "Spring", "SAP Commerce", "APIs REST"],
       en: ["Java", "Spring", "SAP Commerce", "REST APIs"],
     },
-    patterns: ["Standard before customization", "Small safe changes", "Separation of concerns"],
+    patterns: ["Platform behavior", "Change scope", "Data impact"],
     description: {
       es: "Implemento el cambio con el menor acoplamiento posible, respetando el estándar y dejando una solución que el equipo pueda mantener.",
       en: "I implement the change with as little coupling as possible, respecting the standard and leaving a maintainable solution.",
@@ -83,10 +83,10 @@ const archNodes: ArchNode[] = [
       es: ["Pruebas locales", "QA", "Documentación", "Seguimiento"],
       en: ["Local testing", "QA", "Documentation", "Follow-up"],
     },
-    patterns: ["Regression checks", "QA handoff", "Production readiness"],
+    patterns: ["Manual functional checks", "Local validation", "QA handoff"],
     description: {
-      es: "Reviso pruebas locales, edge cases e impacto antes de pasar el cambio a QA o coordinar su entrega.",
-      en: "I review local tests, edge cases, and impact before handing the change to QA or coordinating delivery.",
+      es: "Compruebo manualmente el comportamiento funcional en local antes de entregar el cambio a QA.",
+      en: "I manually check functional behavior locally before handing the change to QA.",
     },
     metrics: { es: "Cambio validado · Entrega trazable", en: "Validated change · Traceable delivery" },
     accent: "border-emerald-400/35 bg-emerald-500/15 text-emerald-300",
@@ -207,7 +207,7 @@ export function ArchitectureFlowDiagram({ locale, className }: ArchitectureFlowD
 
           <div>
             <p className="font-mono text-[0.68rem] font-bold uppercase tracking-wider text-slate-400 mb-2">
-              {locale === "es" ? "Patrones Aplicados" : "Applied Patterns"}
+              {locale === "es" ? "Comprobaciones" : "Checks"}
             </p>
             <div className="flex flex-wrap gap-1.5">
               {selectedNode.patterns.map((p) => (

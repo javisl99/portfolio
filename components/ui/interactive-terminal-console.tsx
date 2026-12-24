@@ -103,10 +103,10 @@ export function InteractiveTerminalConsole({ locale, className }: InteractiveTer
             </p>
             <div className="grid gap-1.5 text-slate-300">
               {[
-                ["Core & Frameworks", "Java 17+, Spring Boot, Spring Data, Spring Security, OCC REST APIs"],
-                ["E-Commerce", "SAP Commerce Cloud (Hybris), Solr, FlexibleSearch, Interceptors"],
-                ["Data & Storage", "Oracle DB, PostgreSQL, SQL optimizado, Redis Caching"],
-                ["Architecture", "Clean Architecture, DDD, Hexagonal, Microservices, Event-Driven"],
+                [locale === "es" ? "Backend" : "Backend", "Java 17, Spring Framework, Spring MVC, REST, SOAP"],
+                ["SAP Commerce", "SAP Commerce Cloud, Backoffice, Solr, FlexibleSearch, CronJobs"],
+                [locale === "es" ? "Datos" : "Data", "SQL, FlexibleSearch"],
+                [locale === "es" ? "Trabajo backend" : "Backend work", locale === "es" ? "Integraciones, procesamiento por lotes, diagnóstico de incidencias" : "Integrations, batch processing, incident investigation"],
               ].map(([label, val]) => (
                 <div key={label}>
                   <span className="font-bold text-purple-300">[{label}]:</span> {val}
@@ -162,8 +162,8 @@ export function InteractiveTerminalConsole({ locale, className }: InteractiveTer
             <p className="font-bold text-emerald-400">● {locale === "es" ? "DISPONIBLE" : "AVAILABLE"}</p>
             <p>
               {locale === "es"
-                ? "Abierto a oportunidades en Backend Engineering, Arquitectura e Integraciones Cloud."
-                : "Open to Backend Engineering, System Architecture & Cloud Integration roles."}
+                ? "Abierto a oportunidades de backend Java y Spring e integraciones."
+                : "Open to Java and Spring backend engineering and integration roles."}
             </p>
             <p className="text-slate-400">
               📍 {siteSettings.location[locale]} · {locale === "es" ? "Remoto / Híbrido" : "Remote / Hybrid"}

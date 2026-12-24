@@ -68,7 +68,7 @@ export default async function LocaleLayout({
           <main className="pb-24 md:pb-0">{children}</main>
           <Footer locale={locale} />
         </div>
-        <Analytics />
+        {shouldRenderSpeedInsights ? <Analytics /> : null}
         {shouldRenderSpeedInsights ? <SpeedInsights /> : null}
       </body>
     </html>
