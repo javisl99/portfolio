@@ -11,7 +11,7 @@ export const experienceEntries: ExperienceEntry[] = [
     badge: localized("Experiencia actual", "Current experience"),
     period: localized("Junio 2024 – Actualidad", "June 2024 – Present"),
     company: "Stratesys",
-    title: localized("Ingeniero de software backend", "Backend Software Engineer"),
+    title: localized("Backend Software Engineer", "Backend Software Engineer"),
     subtitle: localized("BuildingCenter · Java, Spring y SAP Commerce Cloud", "BuildingCenter · Java, Spring and SAP Commerce Cloud"),
     description: localized(
       "Desarrollo backend para una plataforma SAP Commerce Cloud en producción. Diseño soluciones técnicas, servicios, modelos de datos, reglas de negocio, CronJobs e integraciones.",
@@ -66,7 +66,7 @@ export const experienceEntries: ExperienceEntry[] = [
     badge: localized("Proyecto previo al lanzamiento", "Pre-launch project"),
     period: localized("Enero 2024 – Junio 2024", "January 2024 – June 2024"),
     company: "Minsait",
-    title: localized("Ingeniero de software backend", "Backend Software Engineer"),
+    title: localized("Backend Software Engineer", "Backend Software Engineer"),
     subtitle: localized("Claro Perú · B2B on-premises", "Claro Perú · On-premises B2B"),
     description: localized(
       "Desarrollé junto a un equipo una plataforma B2B de telecomunicaciones desde una instalación estándar de SAP Commerce, en fase previa al lanzamiento.",
@@ -119,7 +119,7 @@ export const experienceEntries: ExperienceEntry[] = [
     badge: localized("Consolidación backend", "Backend development"),
     period: localized("Marzo 2023 – Diciembre 2023", "March 2023 – December 2023"),
     company: "Stratesys",
-    title: localized("Ingeniero de software júnior", "Junior Software Engineer"),
+    title: localized("Junior Software Engineer", "Junior Software Engineer"),
     subtitle: localized("Java y Spring · SAP Commerce Cloud", "Java and Spring · SAP Commerce Cloud"),
     description: localized(
       "Consolidé mi experiencia backend con Java y Spring mediante workflows de precios y ofertas, APIs REST y extensiones del modelo de datos.",
@@ -167,7 +167,7 @@ export const experienceEntries: ExperienceEntry[] = [
     badge: localized("Experiencia inicial", "Early experience"),
     period: localized("Julio 2022 – Marzo 2023", "July 2022 – March 2023"),
     company: "Accenture",
-    title: localized("Asociado de desarrollo de aplicaciones", "Application Development Associate"),
+    title: localized("Application Development Associate", "Application Development Associate"),
     subtitle: localized("Airbus · SAP ABAP y primera experiencia en SAP Commerce", "Airbus · SAP ABAP and initial SAP Commerce experience"),
     description: localized(
       "Comencé con desarrollo de lógica de negocio en SAP ABAP y tuve una primera experiencia profesional de unos tres meses en SAP Commerce para Airbus.",

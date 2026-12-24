@@ -190,7 +190,7 @@ export function InteractiveTerminalConsole({ locale, className }: InteractiveTer
                   <span className="font-bold text-white">Minsait</span>
                   <span className="text-slate-500 text-[0.65rem]">{locale === "es" ? "Ene 2024 – Jun 2024" : "Jan 2024 – Jun 2024"}</span>
                 </div>
-                <p className="text-slate-400">{locale === "es" ? "Backend Software Engineer | SAP Commerce Cloud B2B · Claro Perú" : "Backend Software Engineer | SAP Commerce Cloud B2B · Claro Perú"}</p>
+                <p className="text-slate-400">Backend Software Engineer | SAP Commerce B2B (on-premises) · Claro Perú</p>
               </div>
               <div>
                 <div className="flex flex-wrap items-baseline gap-x-2">

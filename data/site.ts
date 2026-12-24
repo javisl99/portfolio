@@ -528,7 +528,7 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
       },
       about: {
         eyebrow: "Sobre mí",
-        title: "Ingeniero de software backend con Java y Spring",
+        title: "Backend Software Engineer con Java y Spring",
         intro: "Tengo más de cuatro años de experiencia en software empresarial. Trabajo con Java, Spring y SAP Commerce Cloud en servicios, integraciones y diagnóstico de incidencias.",
         summaryTitle: "Forma de trabajo",
         summaryBody: "Antes de implementar reviso los flujos y los datos afectados. Valido manualmente los cambios en local antes de entregarlos a QA.",
