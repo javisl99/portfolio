@@ -154,7 +154,7 @@ type SiteLocaleCopy = {
 export const siteCopy: Record<Locale, SiteLocaleCopy> = {
   es: {
     localeName: "Español",
-    languageSwitch: "View in English",
+    languageSwitch: "Ver en inglés",
     roleLabel: "Backend Software Engineer",
     navigation: [
       { href: pageSlugs.home, label: "Inicio" },
@@ -164,22 +164,22 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
       { href: pageSlugs.contact, label: "Contacto" },
     ],
     metadata: {
-      defaultTitle: "Javier Sánchez Lancha | Software Engineer",
+      defaultTitle: "Javier Sánchez Lancha | Backend Software Engineer · Java & Spring",
       defaultDescription:
-        "Javier Sánchez Lancha es Software Engineer especializado en Java, Spring y SAP Commerce Cloud. Desarrollo APIs, integraciones y backend para sistemas en producción.",
+        "Javier Sánchez Lancha es Backend Software Engineer especializado en Java y Spring, con experiencia en SAP Commerce Cloud, APIs e integraciones.",
       keywords: [
         "Backend Software Engineer",
         "Java Backend Developer",
         "Spring Developer",
         "SAP Commerce Cloud",
         "Java",
-        "Spring",
+        "Spring Framework",
+        "Spring MVC",
         "REST APIs",
         "SQL",
         "Integraciones",
         "Backend de producción",
         "E-commerce B2B",
-        "E-commerce B2C",
       ],
       pages: {
         experience: {
@@ -196,7 +196,7 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
         projects: {
           title: "Proyectos | Javier Sánchez Lancha",
           description:
-            "Casos reales de backend sobre SAP Commerce Cloud, Java, Spring, APIs REST, integraciones, checkout, pricing, stock y soporte productivo.",
+            "Casos backend con Java, Spring y SAP Commerce Cloud sobre procesamiento por lotes, integraciones, comercio B2B y diagnóstico de incidencias.",
           keywords: [
             "Java backend projects",
             "Enterprise platforms portfolio",
@@ -253,13 +253,13 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
         eyebrow: "Backend Software Engineer",
         title: "Backend Software Engineer",
         summary:
-          "Javier Sánchez Lancha es Backend Software Engineer centrado en Java y Spring sobre plataformas en producción, con SAP Commerce Cloud como especialización fuerte.",
+          "Soy Backend Software Engineer especializado en Java y Spring, con experiencia en SAP Commerce Cloud y plataformas en producción.",
         proof:
-          "Trabajo con APIs REST, SQL, integraciones e incidencias, coordinando cambios con QA, negocio y cliente.",
+          "Diseño servicios, APIs REST e integraciones SOAP. Trabajo con SQL, procesamiento por lotes y diagnóstico de incidencias.",
         highlights: [
           {
-            label: { es: "4+ años experiencia", en: "4+ years experience" },
-            shortLabel: { es: "4+ años experiencia", en: "4+ years experience" },
+            label: { es: "Más de 4 años", en: "4+ years experience" },
+            shortLabel: { es: "Más de 4 años", en: "4+ years experience" },
           },
           {
             label: { es: "Java Backend", en: "Java Backend" },
@@ -270,8 +270,8 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
             shortLabel: { es: "Soporte productivo", en: "Production support" },
           },
           {
-            label: { es: "Experto SAP Commerce", en: "SAP Commerce expert" },
-            shortLabel: { es: "Experto SAP Commerce", en: "SAP Commerce expert" },
+            label: { es: "SAP Commerce Cloud", en: "SAP Commerce Cloud" },
+            shortLabel: { es: "SAP Commerce Cloud", en: "SAP Commerce Cloud" },
           },
         ],
         supportLinks: [
@@ -328,7 +328,7 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
         description: "Una síntesis breve del tipo de trabajo donde más aporto como backend.",
         items: [
           {
-            title: { es: "Producción antes que teoría", en: "Production over theory" },
+            title: { es: "Trabajo en producción", en: "Production work" },
             body: {
               es: "Me interesa que el backend funcione bien cuando hay datos, integraciones, incidencias y usuarios dependiendo del sistema.",
               en: "I care about backend work that holds up when there is data, integrations, incidents, and users depending on the system.",
@@ -349,7 +349,7 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
             },
           },
           {
-            title: { es: "IA como apoyo puntual", en: "AI as selective support" },
+            title: { es: "IA como apoyo técnico", en: "AI for technical work" },
             body: {
               es: "La uso para acelerar lectura, documentación y primeras hipótesis, manteniendo siempre la revisión técnica final.",
               en: "I use it to speed up reading, documentation, and early hypotheses while keeping final technical review with me.",
@@ -365,39 +365,53 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
       },
       ai: {
         eyebrow: "IA aplicada al trabajo técnico",
-        title: "IA como acelerador de análisis, no como sustituto del criterio técnico",
-        description:
-          "Empecé a utilizar IA en todas mis tareas entre febrero y marzo de 2026. La uso como apoyo para el análisis técnico, la depuración y la preparación de cambios, manteniendo bajo mi responsabilidad las decisiones técnicas, las pruebas locales y la validación previa a QA.",
-        context:
-          "La utilizo como apoyo para llegar antes al contexto, contrastar hipótesis y preparar cambios sobre SAP Commerce Cloud.",
-        metricsNote:
-          "Señal observada en worklogs personales.",
-        note:
-          "La IA no sustituye experiencia ni criterio técnico. Aporta contexto y opciones, mientras que las decisiones, la implementación, las pruebas y la validación final siguen bajo mi responsabilidad.",
+        title: "IA como apoyo al análisis técnico",
+        description: "Uso IA para análisis técnico, depuración, contraste de hipótesis y preparación de soluciones. Asumo las decisiones técnicas, la implementación y la validación funcional manual previa a QA.",
+        context: "La comparación utiliza tareas de complejidad comparable y el ratio entre esfuerzo registrado y estimado.",
+        metricsNote: "Comparación observacional de 12 tareas de enero y 36 del 1 de marzo al 20 de noviembre de 2026. La diferencia relativa es aproximadamente 29,4 % y no demuestra un efecto causal sobre la productividad.",
+        note: "Las decisiones técnicas, la implementación y la validación funcional manual en local siguen bajo mi responsabilidad.",
         items: [
           {
-            title: { es: "Dónde aporta más valor", en: "Where it adds the most value" },
+            title: {
+              es: "Dónde utilizo IA",
+              en: "Where I use AI",
+            },
             body: {
-              es: "Lectura rápida de contexto complejo\nContraste de hipótesis técnicas\nLocalización de código afectado\nPreparación inicial de cambios\nGeneración de scripts, documentación y tareas repetitivas",
-              en: "Fast reading of complex context\nTechnical hypothesis contrast\nAffected code localization\nInitial change preparation\nScript generation, documentation, and repetitive tasks",
+              es: "Análisis técnico\nDepuración\nContraste de hipótesis\nPreparación de soluciones",
+              en: "Technical analysis\nDebugging\nTesting hypotheses\nPreparing solutions",
             },
           },
           {
-            title: { es: "Qué sigo validando yo", en: "What I still validate myself" },
+            title: {
+              es: "Qué valido personalmente",
+              en: "What I validate myself",
+            },
             body: {
-              es: "Decisiones técnicas y de arquitectura\nValidación del estándar SAP Commerce\nPruebas locales\nValidación previa a QA\nResponsabilidad final del código",
-              en: "Technical and architectural decisions\nSAP Commerce standard validation\nLocal testing\nPre-QA validation\nFinal responsibility for the code",
+              es: "Decisiones técnicas\nImplementación\nPruebas funcionales manuales en local\nEntrega al equipo funcional de QA",
+              en: "Technical decisions\nImplementation\nManual functional checks locally\nHandoff to the functional QA team",
             },
           },
         ],
         metrics: [
           {
-            title: { es: "Tarjetas cerradas >8 h · estimación estable", en: "Closed tickets >8 h · stable estimates" },
-            highlight: { es: "menos de estimación consumida", en: "less of the estimate used" },
-            beforeLabel: { es: "Antes del 1 de febrero de 2026", en: "Before 1 February 2026" },
+            title: {
+              es: "Esfuerzo registrado / estimado",
+              en: "Logged / estimated effort",
+            },
+            highlight: {
+              es: "de reducción relativa observada del ratio",
+              en: "observed relative reduction in the ratio",
+            },
+            beforeLabel: {
+              es: "Enero de 2026",
+              en: "January 2026",
+            },
             beforeValue: 66.9,
             beforeCount: 12,
-            afterLabel: { es: "Desde el 1 de marzo de 2026 · con IA", en: "From 1 March 2026 · with AI" },
+            afterLabel: {
+              es: "1 de marzo – 20 de noviembre de 2026",
+              en: "1 March – 20 November 2026",
+            },
             afterValue: 47.2,
             afterCount: 36,
           },
@@ -405,29 +419,36 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
       },
       skills: {
         eyebrow: "Áreas de trabajo",
-        title: "Tecnologías y áreas en las que más aporto",
-        description:
-          "El stack importa, pero también el contexto donde lo aplico: backend Java, integraciones, plataformas de negocio, SQL y colaboración efectiva.",
+        title: "Tecnologías y áreas de trabajo",
+        description: "Experiencia profesional en backend y SAP Commerce, con herramientas y proyectos personales identificados por separado.",
         categories: [
           {
-            title: { es: "Backend", en: "Backend" },
-            items: ["Java", "Spring", "Spring Boot", "REST APIs", "SQL", "Software Engineering"],
+            title: {
+              es: "Backend profesional",
+              en: "Professional backend",
+            },
+            items: ["Java 17", "Spring Framework", "Spring MVC", "REST", "SOAP", "SQL"],
           },
           {
-            title: { es: "Plataformas de negocio", en: "Enterprise Platforms" },
-            items: ["SAP Commerce Cloud", "Hybris", "Backoffice", "Impex", "FlexibleSearch", "B2B/B2C E-commerce"],
+            title: {
+              es: "SAP Commerce Cloud",
+              en: "SAP Commerce Cloud",
+            },
+            items: ["SAP Commerce Cloud", "Backoffice", "FlexibleSearch", "CronJobs", "Solr", "ImpEx"],
           },
           {
-            title: { es: "Cloud y entrega", en: "Cloud & DevOps" },
-            items: ["Docker", "Azure", "Git", "CI/CD"],
+            title: {
+              es: "Herramientas",
+              en: "Tools",
+            },
+            items: ["Git", "Docker", "Postman", "Kibana"],
           },
           {
-            title: { es: "IA aplicada al trabajo técnico", en: "AI-Assisted Development" },
-            items: ["Codex", "ChatGPT", "Generative AI", "Technical Analysis", "Automation"],
-          },
-          {
-            title: { es: "Colaboración y análisis", en: "Soft Skills" },
-            items: ["Problem Solving", "Client Collaboration", "Requirements Analysis", "Teamwork", "Ownership"],
+            title: {
+              es: "Proyecto personal",
+              en: "Personal project",
+            },
+            items: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "RLS", "CI"],
           },
         ],
       },
@@ -446,200 +467,207 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
     pages: {
       experience: {
         eyebrow: "Experiencia",
-        title: "Trayectoria backend: de SAP a Java, Spring y producción",
-        intro:
-          "Aquí se ve la progresión completa: base SAP/ABAP, backend commerce sobre SAP Commerce Cloud y una etapa actual más cercana a producción, integraciones e incidencias.",
-        scanTitle: "Lectura rápida para recruiters",
-        scanBody: "Más que una lista de tecnologías, esta página muestra cómo ha evolucionado el tipo de problemas que he ido resolviendo.",
-        scanBullets: [
-          "Inicio en SAP/ABAP y proyectos B2B con peso funcional",
-          "Paso a Java, Spring, SAP Commerce Cloud, APIs REST, SQL y lógica de negocio",
-          "Trabajo actual más cerca de producción, integraciones, soporte e investigación de incidencias",
-        ],
+        title: "Trayectoria backend con Java y Spring",
+        intro: "Mi experiencia abarca SAP ABAP, desarrollo backend sobre SAP Commerce y trabajo en una plataforma en producción.",
+        scanTitle: "Lectura rápida",
+        scanBody: "Cuatro etapas con responsabilidades y contextos distintos.",
+        scanBullets: ["SAP ABAP y primera experiencia en SAP Commerce en Airbus.", "Java y Spring para workflows, APIs y datos sobre SAP Commerce.", "Procesamiento por lotes, integraciones y diagnóstico en BuildingCenter."],
         valueEyebrow: "Progresión",
-        valueTitle: "Cómo ha evolucionado mi perfil backend",
-        valueDescription: "La evolución no va solo de stack: va de asumir más contexto técnico, más responsabilidad operativa y mejor capacidad de análisis.",
+        valueTitle: "Cómo ha evolucionado mi trabajo",
+        valueDescription: "Cada etapa aporta un contexto concreto a mi experiencia backend.",
         valueItems: [
           {
-            title: { es: "Primera base técnica", en: "Technical foundation" },
+            title: {
+              es: "Base SAP",
+              en: "SAP foundation",
+            },
             body: {
-              es: "Comencé con SAP, ABAP y proyectos B2B, entendiendo procesos funcionales, datos de negocio y cómo moverse en entornos con más complejidad organizativa.",
-              en: "I started with SAP, ABAP, and B2B projects, learning how to work in functional environments with larger delivery teams.",
+              es: "Comencé con SAP ABAP y tareas iniciales de configuración de SAP Commerce en Airbus.",
+              en: "I began with SAP ABAP and initial SAP Commerce configuration for Airbus.",
             },
           },
           {
-            title: { es: "Backend commerce", en: "Commerce backend" },
+            title: {
+              es: "Backend de comercio",
+              en: "Commerce backend",
+            },
             body: {
-              es: "Después reforcé Java, Spring y SAP Commerce Cloud sobre checkout, pricing, stock, Backoffice, Integration Objects, modelos de datos y APIs REST.",
-              en: "I then strengthened Java, Spring, and SAP Commerce Cloud across checkout, pricing, stock, Backoffice, Integration Objects, and REST APIs.",
+              es: "Amplié workflows de precios y ofertas, APIs REST y modelos de datos en Stratesys.",
+              en: "I extended pricing and offer workflows, REST APIs and data models at Stratesys.",
             },
           },
           {
-            title: { es: "Producción e incidencias", en: "Production and incidents" },
+            title: {
+              es: "Construcción B2B",
+              en: "B2B development",
+            },
             body: {
-              es: "Mi etapa actual añade soporte productivo, análisis de causa raíz, jobs, interceptors, validators, SQL y coordinación con QA, negocio y cliente cuando hay que decidir y actuar rápido.",
-              en: "My current stage adds production support, root cause analysis, jobs, interceptors, validators, SQL, and coordination with QA, business teams, and clients.",
+              es: "En Claro Perú contribuí a una plataforma previa al lanzamiento y a la preparación de infraestructura.",
+              en: "At Claro Perú I contributed to a pre-launch platform and infrastructure preparation.",
             },
           },
           {
-            title: { es: "Dirección actual", en: "Current direction" },
+            title: {
+              es: "Plataforma en producción",
+              en: "Production platform",
+            },
             body: {
-              es: "La dirección es seguir creciendo como Backend Software Engineer generalista, con SAP Commerce Cloud como una especialización fuerte y experiencia útil también fuera de ese nicho.",
-              en: "I want to keep growing as a broader Backend Software Engineer, with SAP Commerce Cloud as a strong specialization rather than a limitation.",
+              es: "En BuildingCenter diseño servicios e integraciones e investigo incidencias con datos y logs.",
+              en: "At BuildingCenter I design services and integrations and investigate incidents using data and logs.",
             },
           },
         ],
       },
       projects: {
         eyebrow: "Proyectos",
-        title: "Casos donde se ve el trabajo técnico",
-        intro:
-          "Estos casos muestran zonas concretas donde he trabajado: producción, checkout, pricing, stock, integraciones, soporte e investigación de incidencias.",
+        title: "Casos de trabajo backend",
+        intro: "Casos profesionales de BuildingCenter, Claro Perú y Airbus, junto con un prototipo personal de CRM.",
         scanTitle: "Qué mirar en cada caso",
-        scanBody: "La clave no es el relato general, sino qué parte del sistema estaba en juego, qué decisión backend tomé y qué señal técnica deja cada caso.",
-        scanBullets: [
-          "Qué parte del sistema estaba en juego",
-          "Qué hice con Java, Spring, SAP Commerce Cloud, SQL o APIs",
-          "Qué demuestra sobre análisis, soporte, integraciones o entrega",
-        ],
+        scanBody: "Cada caso presenta el contexto, el problema, la contribución técnica y el resultado disponible.",
+        scanBullets: ["Contexto y estado del proyecto.", "Decisiones sobre datos, flujos e integraciones.", "Resultados demostrados y alcance de mi aportación."],
       },
-        about: {
-          eyebrow: "Sobre mí",
-          title: "Cómo he construido mi perfil como Backend Engineer",
-          intro:
-            "Mi perfil se ha ido formando alrededor de sistemas reales: plataformas en producción, integraciones, incidencias, lógica de negocio y colaboración con equipos técnicos y funcionales.",
-          summaryTitle: "Forma de trabajo",
-          summaryBody:
-            "Antes de implementar intento entender el flujo, los datos afectados, el comportamiento estándar y quién necesita una respuesta útil. Esa base me ayuda a proponer cambios más seguros y a comunicar mejor con QA, negocio y cliente.",
-          principlesTitle: "Cómo trabajo",
-          principlesIntro:
-            "Cuatro hábitos que explican mejor mi forma de trabajar que una lista larga de herramientas.",
-          principlesItems: [
-            {
-              title: { es: "Antes de tocar código", en: "Before touching code" },
-              body: {
-                es: "Reviso el flujo, los datos afectados, el comportamiento estándar y los riesgos de romper algo que ya funciona.",
-                en: "I review the flow, affected data, standard behavior, and the risk of breaking something that already works.",
-              },
+      about: {
+        eyebrow: "Sobre mí",
+        title: "Backend Software Engineer con Java y Spring",
+        intro: "Tengo más de cuatro años de experiencia en software empresarial. Trabajo con Java, Spring y SAP Commerce Cloud en servicios, integraciones y diagnóstico de incidencias.",
+        summaryTitle: "Forma de trabajo",
+        summaryBody: "Antes de implementar reviso los flujos y los datos afectados. Valido manualmente los cambios en local antes de entregarlos a QA.",
+        principlesTitle: "Cómo trabajo",
+        principlesIntro: "Estos hábitos guían mi trabajo técnico.",
+        principlesItems: [
+          {
+            title: {
+              es: "Antes de implementar",
+              en: "Before implementing",
             },
-            {
-              title: { es: "Cuando hay una incidencia", en: "When there is an incident" },
-              body: {
-                es: "Analizo síntomas, logs e hipótesis antes de definir una solución.",
-                en: "I analyze symptoms, logs, and hypotheses before defining a solution.",
-              },
+            body: {
+              es: "Reviso el flujo, los datos afectados y el comportamiento estándar de la plataforma.",
+              en: "I review the flow, affected data and standard platform behavior.",
             },
-            {
-              title: { es: "Cuando negocio necesita una respuesta", en: "When business needs an answer" },
-              body: {
-                es: "Traduzco el problema técnico a impacto funcional y próximos pasos claros para que QA, cliente y negocio puedan decidir.",
-                en: "I translate the technical problem into functional impact and clear next steps so QA, client, and business stakeholders can decide.",
-              },
+          },
+          {
+            title: {
+              es: "Investigación de incidencias",
+              en: "Incident investigation",
             },
-            {
-              title: { es: "Cómo uso IA", en: "How I use AI" },
-              body: {
-                es: "La utilizo como acelerador, nunca como sustituto del criterio técnico.",
-                en: "I use it as an accelerator, never as a substitute for technical judgment.",
-              },
+            body: {
+              es: "Contrasto síntomas e hipótesis con logs, Kibana, SQL y FlexibleSearch.",
+              en: "I test symptoms and hypotheses against logs, Kibana, SQL and FlexibleSearch.",
             },
-          ],
-          focusTitle: "Enfoque",
-          focusBody:
-            "Me interesa el backend que no vive aislado: sistemas que conectan producto, negocio, operaciones y experiencia de usuario.",
-          trajectoryTitle: "Mi trayectoria como ingeniero backend",
-          trajectoryIntro:
-            "De los primeros proyectos en Java a trabajar sobre plataformas SAP Commerce en producción, he orientado mi perfil hacia sistemas donde el backend afecta directamente a negocio, producto y operaciones.",
-          trajectoryItems: [
-            {
-              title: { es: "Base Java y backend", en: "Java and backend foundation" },
-              body: {
-                es: "Empecé construyendo una base sólida en Java, APIs, lógica de negocio y trabajo con bases de datos, aprendiendo a valorar la claridad del código y la mantenibilidad por encima de soluciones rápidas.",
-                en: "I started by building a solid foundation in Java, APIs, business logic, and database work, learning to value code clarity and maintainability over quick fixes.",
-              },
+          },
+          {
+            title: {
+              es: "Soluciones y validación",
+              en: "Solutions and validation",
             },
-            {
-              title: { es: "Plataformas enterprise", en: "Enterprise platforms" },
-              body: {
-                es: "Con SAP Commerce Cloud empecé a trabajar en entornos donde el backend no es solo código: también implica modelo de datos, Backoffice, procesos, integraciones, soporte productivo y coordinación con varios equipos.",
-                en: "With SAP Commerce Cloud I started working in environments where backend is not just code: it also involves data models, Backoffice, processes, integrations, production support, and coordination across teams.",
-              },
+            body: {
+              es: "Diseño el cambio y compruebo manualmente su comportamiento funcional en local antes de entregarlo a QA.",
+              en: "I design changes and manually check their functional behavior locally before handing them to QA.",
             },
-            {
-              title: { es: "Producción, incidencias y evolución", en: "Production, incidents and evolution" },
-              body: {
-                es: "Mi experiencia se ha ido consolidando en sistemas vivos, donde entender una incidencia, preparar un cambio seguro o explicar impacto funcional es tan importante como implementar la solución.",
-                en: "My experience has grown around live systems, where understanding an incident, preparing a safe change, or explaining functional impact is as important as implementing the solution.",
-              },
+          },
+          {
+            title: {
+              es: "IA como apoyo",
+              en: "AI support",
             },
-          ],
-          valueTitle: "Dónde aporto más valor",
-          valueIntro:
-            "Me siento especialmente cómodo en contextos donde el backend tiene impacto real en producto, negocio y operación.",
-          valueItems: [
-            "Sistemas ya en producción",
-            "Integraciones entre plataformas",
-            "Lógica de negocio compleja",
-            "Evolución funcional continua",
-            "Soporte productivo e incidencias",
-            "Colaboración con QA, negocio y cliente",
-          ],
-          learningTitle: "Cómo aprendo y evoluciono",
-          learningIntro:
-            "Mi forma de crecer como ingeniero parte de problemas reales, no solo de aprender herramientas por separado.",
-          learningItems: [
-            {
-              title: { es: "Problemas reales primero", en: "Real problems first" },
-              body: {
-                es: "Aprendo mejor cuando tengo que entender un flujo completo, reproducir un comportamiento y encontrar una solución que no rompa lo que ya funciona.",
-                en: "I learn best when I need to understand a full flow, reproduce a behavior, and find a solution that does not break what is already working.",
-              },
+            body: {
+              es: "Uso IA para analizar, depurar y preparar opciones. Las decisiones y la implementación quedan bajo mi responsabilidad.",
+              en: "I use AI for analysis, debugging and preparing options. I remain responsible for decisions and implementation.",
             },
-            {
-              title: { es: "Criterio antes que complejidad", en: "Judgment before complexity" },
-              body: {
-                es: "Intento elegir soluciones que sean mantenibles, entendibles por el equipo y alineadas con el contexto del producto.",
-                en: "I try to choose solutions that are maintainable, understandable by the team, and aligned with the product context.",
-              },
+          },
+        ],
+        focusTitle: "Enfoque profesional",
+        focusBody: "Mi especialidad es el backend Java y Spring, con experiencia práctica en SAP Commerce Cloud.",
+        trajectoryTitle: "Mi trayectoria",
+        trajectoryIntro: "Pasé de SAP ABAP y una primera experiencia en SAP Commerce al desarrollo backend y la investigación de incidencias en producción.",
+        trajectoryItems: [
+          {
+            title: {
+              es: "SAP ABAP y Commerce",
+              en: "SAP ABAP and Commerce",
             },
-            {
-              title: { es: "IA como acelerador", en: "AI as an accelerator" },
-              body: {
-                es: "Uso IA para acelerar lectura de contexto, documentación e hipótesis, pero mantengo la validación técnica y funcional bajo mi responsabilidad.",
-                en: "I use AI to accelerate context reading, documentation, and hypothesis building, while keeping technical and functional validation under my responsibility.",
-              },
+            body: {
+              es: "En Airbus desarrollé lógica ABAP y configuré tipos, atributos y Backoffice durante mi primera etapa en SAP Commerce.",
+              en: "At Airbus I developed ABAP logic and configured types, attributes and Backoffice in my initial SAP Commerce period.",
             },
-            {
-              title: { es: "Mejora continua", en: "Continuous improvement" },
-              body: {
-                es: "Me interesa automatizar tareas repetitivas, documentar mejor decisiones técnicas y mejorar la calidad del proceso además del código.",
-                en: "I care about automating repetitive tasks, documenting technical decisions better, and improving process quality alongside code quality.",
-              },
+          },
+          {
+            title: {
+              es: "Java y Spring",
+              en: "Java and Spring",
             },
-          ],
-          outsideTitle: "Fuera del código",
-          outsideBody:
-            "Fuera del trabajo intento mantener una vida activa y equilibrada. Me gusta jugar al pádel, seguir fútbol y dedicar tiempo a proyectos personales o ideas que me ayudan a seguir aprendiendo.",
-          outsideSecondaryBody:
-            "Creo que tener intereses fuera del código ayuda a pensar con más perspectiva, colaborar mejor y tomar decisiones técnicas con más calma.",
-          technicalTitle: "Tecnologías y plataformas con las que trabajo",
-          technicalIntro:
-            "Las tecnologías y plataformas sobre las que he trabajado más tiempo y donde aporto mayor experiencia práctica.",
-          ctaTitle: "¿Encaja esta forma de trabajar con tu equipo?",
-          ctaBody:
-            "Si buscas un perfil backend orientado a producción, integraciones y colaboración con negocio, podemos hablar.",
-        },
-        contact: {
+            body: {
+              es: "En Stratesys y Claro Perú trabajé en workflows, datos, APIs y funcionalidades de comercio.",
+              en: "At Stratesys and Claro Perú I worked on workflows, data, APIs and commerce features.",
+            },
+          },
+          {
+            title: {
+              es: "BuildingCenter",
+              en: "BuildingCenter",
+            },
+            body: {
+              es: "Actualmente diseño soluciones backend, desarrollo integraciones e investigo incidencias en una plataforma en producción.",
+              en: "I currently design backend solutions, develop integrations and investigate incidents on a production platform.",
+            },
+          },
+        ],
+        valueTitle: "Áreas de experiencia",
+        valueIntro: "Trabajo profesional en backend y plataformas de negocio.",
+        valueItems: ["Java y Spring Framework", "APIs REST y SOAP", "SQL y modelado de datos", "Procesamiento por lotes", "Diagnóstico de incidencias", "Validación funcional manual"],
+        learningTitle: "Cómo sigo aprendiendo",
+        learningIntro: "Parto de problemas concretos, reviso evidencias y valido las soluciones.",
+        learningItems: [
+          {
+            title: {
+              es: "Investigación de incidencias",
+              en: "Incident investigation",
+            },
+            body: {
+              es: "Contrasto síntomas e hipótesis con logs, Kibana, SQL y FlexibleSearch.",
+              en: "I test symptoms and hypotheses against logs, Kibana, SQL and FlexibleSearch.",
+            },
+          },
+          {
+            title: {
+              es: "Soluciones y validación",
+              en: "Solutions and validation",
+            },
+            body: {
+              es: "Diseño el cambio y compruebo manualmente su comportamiento funcional en local antes de entregarlo a QA.",
+              en: "I design changes and manually check their functional behavior locally before handing them to QA.",
+            },
+          },
+          {
+            title: {
+              es: "IA como apoyo",
+              en: "AI support",
+            },
+            body: {
+              es: "Uso IA para analizar, depurar y preparar opciones. Las decisiones y la implementación quedan bajo mi responsabilidad.",
+              en: "I use AI for analysis, debugging and preparing options. I remain responsible for decisions and implementation.",
+            },
+          },
+        ],
+        outsideTitle: "Proyecto personal",
+        outsideBody: "Flecha Extreme es un prototipo colaborativo con Next.js, TypeScript, Supabase y PostgreSQL. Trabajé en el modelo contable, los triggers de pagos, las políticas RLS y las comprobaciones de CI.",
+        outsideSecondaryBody: "La demo utiliza datos sintéticos. La escuela no llegó a utilizar el prototipo en su operativa.",
+        technicalTitle: "Tecnologías de mi experiencia profesional",
+        technicalIntro: "Java y Spring para backend, con SAP Commerce Cloud como especialización.",
+        ctaTitle: "¿Hablamos de backend?",
+        ctaBody: "Podemos hablar de Java, Spring, integraciones y oportunidades de producto.",
+      },
+      contact: {
           eyebrow: "Contacto",
           title: "Hablemos de backend, integraciones y producto",
           intro:
-            "Abierto a oportunidades Backend Software Engineer y Java Backend Developer, especialmente en entornos con Java, Spring, APIs, SQL, SAP Commerce Cloud, integraciones y soporte productivo.",
+            "Abierto a oportunidades Backend Software Engineer y Java Backend Developer, especialmente en entornos con Java, Spring, APIs, SQL, SAP Commerce Cloud, integraciones y soporte productivo. Estoy disponible para oportunidades remotas desde España en empresas internacionales.",
           fitIntro: "Los entornos donde más experiencia práctica y valor suelo aportar.",
           fitTitle: "Oportunidades especialmente alineadas",
           fitBullets: [
             "Backend Java/Spring con experiencia en lógica de negocio, integraciones y APIs.",
             "Producción, incidencias y evolución funcional junto a QA, negocio y cliente.",
-            "SAP Commerce Cloud como especialización fuerte, sin limitar mi perfil a consultoría SAP.",
+            "SAP Commerce Cloud como especialización en desarrollo backend de comercio.",
           ],
           channelsTitle: "Canales de contacto",
           channelsItems: [
@@ -661,7 +689,7 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
   },
   en: {
     localeName: "English",
-    languageSwitch: "Ver en Español",
+    languageSwitch: "View in Spanish",
     roleLabel: "Backend Software Engineer",
     navigation: [
       { href: pageSlugs.home, label: "Home" },
@@ -671,22 +699,22 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
       { href: pageSlugs.contact, label: "Contact" },
     ],
     metadata: {
-      defaultTitle: "Javier Sánchez Lancha | Software Engineer",
+      defaultTitle: "Javier Sánchez Lancha | Backend Software Engineer · Java & Spring",
       defaultDescription:
-        "Javier Sánchez Lancha is a Software Engineer focused on Java, Spring, and SAP Commerce Cloud. I build APIs, integrations, and backend solutions for production systems.",
+        "Javier Sánchez Lancha is a Backend Software Engineer focused on Java and Spring, with experience in SAP Commerce Cloud, APIs and integrations.",
       keywords: [
         "Backend Software Engineer",
         "Java Backend Developer",
         "Spring Developer",
         "SAP Commerce Cloud",
         "Java",
-        "Spring",
+        "Spring Framework",
+        "Spring MVC",
         "REST APIs",
         "SQL",
         "Integrations",
         "Production Support",
         "E-commerce B2B",
-        "E-commerce B2C",
       ],
       pages: {
         experience: {
@@ -703,7 +731,7 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
         projects: {
           title: "Projects | Javier Sánchez Lancha",
           description:
-            "Real backend case studies involving SAP Commerce Cloud, Java, Spring, REST APIs, integrations, checkout, pricing, stock and production support.",
+            "Backend case studies with Java, Spring and SAP Commerce Cloud covering batch processing, integrations, B2B commerce and incident investigation.",
           keywords: [
             "Java backend portfolio",
             "Enterprise platform projects",
@@ -760,13 +788,13 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
         eyebrow: "Backend Software Engineer",
         title: "Backend Software Engineer",
         summary:
-          "Javier Sánchez Lancha is a Backend Software Engineer focused on Java and Spring across production platforms, with SAP Commerce Cloud as a strong specialization.",
+          "I am a Backend Software Engineer focused on Java and Spring, with experience in SAP Commerce Cloud and production platforms.",
         proof:
-          "My work combines REST APIs, SQL, integrations, incidents, and close collaboration with QA, business teams, and clients.",
+          "I design services, REST APIs and SOAP integrations, and work with SQL, batch processing and incident investigation.",
         highlights: [
           {
-            label: { es: "4+ años experiencia", en: "4+ years experience" },
-            shortLabel: { es: "4+ años experiencia", en: "4+ years experience" },
+            label: { es: "Más de 4 años", en: "4+ years experience" },
+            shortLabel: { es: "Más de 4 años", en: "4+ years experience" },
           },
           {
             label: { es: "Java Backend", en: "Java Backend" },
@@ -777,8 +805,8 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
             shortLabel: { es: "Soporte productivo", en: "Production support" },
           },
           {
-            label: { es: "Experto SAP Commerce", en: "SAP Commerce expert" },
-            shortLabel: { es: "Experto SAP Commerce", en: "SAP Commerce expert" },
+            label: { es: "SAP Commerce Cloud", en: "SAP Commerce Cloud" },
+            shortLabel: { es: "SAP Commerce Cloud", en: "SAP Commerce Cloud" },
           },
         ],
         supportLinks: [
@@ -835,7 +863,7 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
         description: "A brief synthesis of the kind of backend work where I bring the most value.",
         items: [
           {
-            title: { es: "Producción antes que teoría", en: "Production over theory" },
+            title: { es: "Trabajo en producción", en: "Production work" },
             body: {
               es: "Me interesa que el backend funcione bien cuando hay datos, integraciones, incidencias y usuarios dependiendo del sistema.",
               en: "I care about backend work that holds up when there is data, integrations, incidents, and users depending on the system.",
@@ -856,7 +884,7 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
             },
           },
           {
-            title: { es: "IA como apoyo puntual", en: "AI as selective support" },
+            title: { es: "IA como apoyo técnico", en: "AI for technical work" },
             body: {
               es: "La uso para acelerar lectura, documentación y primeras hipótesis, manteniendo siempre la revisión técnica final.",
               en: "I use it to speed up reading, documentation, and early hypotheses while keeping final technical review with me.",
@@ -871,70 +899,91 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
           "Three concrete cases showing the problem, the technical decision, and the impact of each intervention.",
       },
       ai: {
-        eyebrow: "AI applied to technical work",
-        title: "AI as an analysis accelerator, not a substitute for technical judgment",
-        description:
-          "I began using AI across all my tasks between February and March 2026. I use it to support technical analysis, debugging, and change preparation, while keeping technical decisions, local testing, and pre-QA validation under my own responsibility.",
-        context:
-          "I use it to reach useful context sooner, contrast hypotheses, and prepare changes on SAP Commerce Cloud.",
-        metricsNote:
-          "Observed signal in personal Jira worklogs.",
-        note:
-          "AI does not replace experience or technical judgment. It provides context and options, while technical decisions, implementation, testing, and final validation remain my responsibility.",
+        eyebrow: "AI in technical work",
+        title: "AI as support for technical analysis",
+        description: "I use AI for technical analysis, debugging, testing hypotheses and preparing solutions. I own technical decisions, implementation and manual functional validation before QA.",
+        context: "The comparison uses tasks of comparable complexity and the ratio of logged to estimated effort.",
+        metricsNote: "An observational comparison of 12 January tasks and 36 tasks from 1 March to 20 November 2026. The relative difference is approximately 29.4% and does not establish a causal effect on productivity.",
+        note: "Technical decisions, implementation and manual functional validation locally remain my responsibility.",
         items: [
           {
-            title: { es: "Dónde aporta más valor", en: "Where it adds the most value" },
+            title: {
+              es: "Dónde utilizo IA",
+              en: "Where I use AI",
+            },
             body: {
-              es: "Lectura rápida de contexto complejo\nContraste de hipótesis técnicas\nLocalización de código afectado\nPreparación inicial de cambios\nGeneración de scripts, documentación y tareas repetitivas",
-              en: "Fast reading of complex context\nTechnical hypothesis contrast\nAffected code localization\nInitial change preparation\nScript generation, documentation, and repetitive tasks",
+              es: "Análisis técnico\nDepuración\nContraste de hipótesis\nPreparación de soluciones",
+              en: "Technical analysis\nDebugging\nTesting hypotheses\nPreparing solutions",
             },
           },
           {
-            title: { es: "Qué sigo validando yo", en: "What I still validate myself" },
+            title: {
+              es: "Qué valido personalmente",
+              en: "What I validate myself",
+            },
             body: {
-              es: "Decisiones técnicas y de arquitectura\nValidación del estándar SAP Commerce\nPruebas locales\nValidación previa a QA\nResponsabilidad final del código",
-              en: "Technical and architectural decisions\nSAP Commerce standard validation\nLocal testing\nPre-QA validation\nFinal responsibility for the code",
+              es: "Decisiones técnicas\nImplementación\nPruebas funcionales manuales en local\nEntrega al equipo funcional de QA",
+              en: "Technical decisions\nImplementation\nManual functional checks locally\nHandoff to the functional QA team",
             },
           },
         ],
         metrics: [
           {
-            title: { es: "Tarjetas cerradas >8 h · estimación estable", en: "Closed tickets >8 h · stable estimates" },
-            highlight: { es: "menos de estimación consumida", en: "less of the estimate used" },
-            beforeLabel: { es: "Antes del 1 de febrero de 2026", en: "Before 1 February 2026" },
+            title: {
+              es: "Esfuerzo registrado / estimado",
+              en: "Logged / estimated effort",
+            },
+            highlight: {
+              es: "de reducción relativa observada del ratio",
+              en: "observed relative reduction in the ratio",
+            },
+            beforeLabel: {
+              es: "Enero de 2026",
+              en: "January 2026",
+            },
             beforeValue: 66.9,
             beforeCount: 12,
-            afterLabel: { es: "Desde el 1 de marzo de 2026 · con IA", en: "From 1 March 2026 · with AI" },
+            afterLabel: {
+              es: "1 de marzo – 20 de noviembre de 2026",
+              en: "1 March – 20 November 2026",
+            },
             afterValue: 47.2,
             afterCount: 36,
           },
         ],
       },
       skills: {
-        eyebrow: "Skills",
-        title: "Technologies and areas where I bring the most value",
-        description:
-          "The stack matters, but so does the context where I use it: Java backend, integrations, business platforms, SQL, and collaborative execution.",
+        eyebrow: "Areas of work",
+        title: "Technologies and areas of work",
+        description: "Professional backend and SAP Commerce experience, with tools and personal projects identified separately.",
         categories: [
           {
-            title: { es: "Backend", en: "Backend" },
-            items: ["Java", "Spring", "Spring Boot", "REST APIs", "SQL", "Software Engineering"],
+            title: {
+              es: "Backend profesional",
+              en: "Professional backend",
+            },
+            items: ["Java 17", "Spring Framework", "Spring MVC", "REST", "SOAP", "SQL"],
           },
           {
-            title: { es: "Enterprise Platforms", en: "Enterprise Platforms" },
-            items: ["SAP Commerce Cloud", "Hybris", "Backoffice", "Impex", "FlexibleSearch", "B2B/B2C E-commerce"],
+            title: {
+              es: "SAP Commerce Cloud",
+              en: "SAP Commerce Cloud",
+            },
+            items: ["SAP Commerce Cloud", "Backoffice", "FlexibleSearch", "CronJobs", "Solr", "ImpEx"],
           },
           {
-            title: { es: "Cloud & DevOps", en: "Cloud & DevOps" },
-            items: ["Docker", "Azure", "Git", "CI/CD"],
+            title: {
+              es: "Herramientas",
+              en: "Tools",
+            },
+            items: ["Git", "Docker", "Postman", "Kibana"],
           },
           {
-            title: { es: "AI-Assisted Development", en: "AI-Assisted Development" },
-            items: ["Codex", "ChatGPT", "Generative AI", "Technical Analysis", "Automation"],
-          },
-          {
-            title: { es: "Soft Skills", en: "Soft Skills" },
-            items: ["Problem Solving", "Client Collaboration", "Requirements Analysis", "Teamwork", "Ownership"],
+            title: {
+              es: "Proyecto personal",
+              en: "Personal project",
+            },
+            items: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "RLS", "CI"],
           },
         ],
       },
@@ -948,207 +997,214 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
           "A Backend/Java Developer with experience in APIs, integrations, and product logic",
           "Someone who uses generative AI to accelerate execution and analysis without sacrificing quality",
           "A profile with strong design and complex problem-solving skills across product, QA, business, and client collaboration",
-          "SAP Commerce Cloud experience without being limited to SAP consulting work",
+          "SAP Commerce Cloud as a specialization in commerce backend development",
         ],
       },
     },
     pages: {
       experience: {
         eyebrow: "Experience",
-        title: "Backend path: from SAP to Java, Spring, and production",
-        intro:
-          "This page shows the full progression: SAP/ABAP foundations, commerce backend work on SAP Commerce Cloud, and a current stage closer to production, integrations, and incidents.",
-        scanTitle: "Recruiter scan",
-        scanBody: "Rather than repeating the stack, this page shows how the kind of problems I solve has evolved over time.",
-        scanBullets: [
-          "Start in SAP/ABAP and B2B work with strong functional context",
-          "Move into Java, Spring, SAP Commerce Cloud, REST APIs, SQL, and business logic",
-          "Current work closer to production support, integrations, and incident investigation",
-        ],
+        title: "Backend experience with Java and Spring",
+        intro: "My experience spans SAP ABAP, backend development on SAP Commerce and work on a production platform.",
+        scanTitle: "Quick read",
+        scanBody: "Four stages with distinct responsibilities and contexts.",
+        scanBullets: ["SAP ABAP and initial SAP Commerce experience at Airbus.", "Java and Spring for workflows, APIs and data on SAP Commerce.", "Batch processing, integrations and troubleshooting at BuildingCenter."],
         valueEyebrow: "Progression",
-        valueTitle: "How my backend profile has evolved",
-        valueDescription: "The progression is not only about the stack. It is about taking on more technical context, operational responsibility, and analysis depth.",
+        valueTitle: "How my work has evolved",
+        valueDescription: "Each stage adds a specific context to my backend experience.",
         valueItems: [
           {
-            title: { es: "Primera base técnica", en: "Technical foundation" },
+            title: {
+              es: "Base SAP",
+              en: "SAP foundation",
+            },
             body: {
-              es: "Comencé con SAP, ABAP y proyectos B2B, aprendiendo a moverme en entornos con procesos funcionales y equipos grandes.",
-              en: "I started with SAP, ABAP, and B2B projects, learning how to work in functional environments with larger delivery teams.",
+              es: "Comencé con SAP ABAP y tareas iniciales de configuración de SAP Commerce en Airbus.",
+              en: "I began with SAP ABAP and initial SAP Commerce configuration for Airbus.",
             },
           },
           {
-            title: { es: "Backend commerce", en: "Commerce backend" },
+            title: {
+              es: "Backend de comercio",
+              en: "Commerce backend",
+            },
             body: {
-              es: "Después reforcé Java, Spring y SAP Commerce Cloud sobre checkout, pricing, stock, Backoffice, Integration Objects y APIs REST.",
-              en: "I then strengthened Java, Spring, and SAP Commerce Cloud across checkout, pricing, stock, Backoffice, Integration Objects, and REST APIs.",
+              es: "Amplié workflows de precios y ofertas, APIs REST y modelos de datos en Stratesys.",
+              en: "I extended pricing and offer workflows, REST APIs and data models at Stratesys.",
             },
           },
           {
-            title: { es: "Producción e incidencias", en: "Production and incidents" },
+            title: {
+              es: "Construcción B2B",
+              en: "B2B development",
+            },
             body: {
-              es: "Mi etapa actual añade soporte productivo, análisis de causa raíz, jobs, interceptors, validators, SQL y coordinación con QA, negocio y cliente.",
-              en: "My current stage adds production support, root cause analysis, jobs, interceptors, validators, SQL, and coordination with QA, business teams, and clients.",
+              es: "En Claro Perú contribuí a una plataforma previa al lanzamiento y a la preparación de infraestructura.",
+              en: "At Claro Perú I contributed to a pre-launch platform and infrastructure preparation.",
             },
           },
           {
-            title: { es: "Dirección actual", en: "Current direction" },
+            title: {
+              es: "Plataforma en producción",
+              en: "Production platform",
+            },
             body: {
-              es: "Quiero seguir creciendo como Backend Software Engineer generalista, con SAP Commerce Cloud como especialización fuerte y no como límite.",
-              en: "I want to keep growing as a broader Backend Software Engineer, with SAP Commerce Cloud as a strong specialization rather than a limitation.",
+              es: "En BuildingCenter diseño servicios e integraciones e investigo incidencias con datos y logs.",
+              en: "At BuildingCenter I design services and integrations and investigate incidents using data and logs.",
             },
           },
         ],
       },
       projects: {
         eyebrow: "Projects",
-        title: "Cases where the technical work is visible",
-        intro:
-          "These cases show the concrete zones where I have worked: production, checkout, pricing, stock, integrations, support, and incident investigation.",
-        scanTitle: "What to look for in each case",
-        scanBody: "The value is not the broad narrative, but which system area was at stake, which backend decision I made, and what technical signal each case leaves behind.",
-        scanBullets: [
-          "Which part of the system was at stake",
-          "What I did with Java, Spring, SAP Commerce Cloud, SQL, or APIs",
-          "What it shows about analysis, support, integrations, or delivery",
-        ],
+        title: "Backend case studies",
+        intro: "Professional cases from BuildingCenter, Claro Perú and Airbus, alongside a personal CRM prototype.",
+        scanTitle: "What to look for",
+        scanBody: "Each case presents its context, problem, technical contribution and available outcome.",
+        scanBullets: ["Project context and status.", "Decisions about data, flows and integrations.", "Demonstrated results and the scope of my contribution."],
       },
       about: {
         eyebrow: "About",
-        title: "How I built my profile as a Backend Engineer",
-        intro:
-          "My profile has grown around real systems: production platforms, integrations, incidents, business logic, and collaboration with technical and functional teams.",
+        title: "Backend Software Engineer with Java and Spring",
+        intro: "I have more than four years of experience in enterprise software. I work with Java, Spring and SAP Commerce Cloud on services, integrations and incident investigation.",
         summaryTitle: "Working style",
-        summaryBody:
-          "Before implementing, I try to understand the flow, the affected data, the platform standard, and who needs a useful answer. That foundation helps me propose safer changes and communicate better with QA, business teams, and clients.",
+        summaryBody: "Before implementing, I review affected flows and data. I manually validate changes locally before handing them to QA.",
         principlesTitle: "How I work",
-        principlesIntro:
-          "Four habits that explain my way of working better than a long tools list.",
+        principlesIntro: "These habits guide my technical work.",
         principlesItems: [
           {
-            title: { es: "Antes de tocar código", en: "Before touching code" },
+            title: {
+              es: "Antes de implementar",
+              en: "Before implementing",
+            },
             body: {
-              es: "Reviso el flujo, los datos afectados, el comportamiento estándar y los riesgos de romper algo que ya funciona.",
-              en: "I review the flow, affected data, standard behavior, and the risk of breaking something that already works.",
+              es: "Reviso el flujo, los datos afectados y el comportamiento estándar de la plataforma.",
+              en: "I review the flow, affected data and standard platform behavior.",
             },
           },
           {
-            title: { es: "Cuando hay una incidencia", en: "When there is an incident" },
+            title: {
+              es: "Investigación de incidencias",
+              en: "Incident investigation",
+            },
             body: {
-              es: "Analizo síntomas, logs e hipótesis antes de definir una solución.",
-              en: "I analyze symptoms, logs, and hypotheses before defining a solution.",
+              es: "Contrasto síntomas e hipótesis con logs, Kibana, SQL y FlexibleSearch.",
+              en: "I test symptoms and hypotheses against logs, Kibana, SQL and FlexibleSearch.",
             },
           },
           {
-            title: { es: "Cuando negocio necesita una respuesta", en: "When business needs an answer" },
+            title: {
+              es: "Soluciones y validación",
+              en: "Solutions and validation",
+            },
             body: {
-              es: "Traduzco el problema técnico a impacto funcional y próximos pasos claros para que QA, cliente y negocio puedan decidir.",
-              en: "I translate the technical problem into functional impact and clear next steps so QA, client, and business stakeholders can decide.",
+              es: "Diseño el cambio y compruebo manualmente su comportamiento funcional en local antes de entregarlo a QA.",
+              en: "I design changes and manually check their functional behavior locally before handing them to QA.",
             },
           },
           {
-            title: { es: "Cómo uso IA", en: "How I use AI" },
+            title: {
+              es: "IA como apoyo",
+              en: "AI support",
+            },
             body: {
-              es: "La utilizo como acelerador, nunca como sustituto del criterio técnico.",
-              en: "I use it as an accelerator, never as a substitute for technical judgment.",
+              es: "Uso IA para analizar, depurar y preparar opciones. Las decisiones y la implementación quedan bajo mi responsabilidad.",
+              en: "I use AI for analysis, debugging and preparing options. I remain responsible for decisions and implementation.",
             },
           },
         ],
-        focusTitle: "Focus",
-        focusBody:
-          "I am interested in backend work that does not live in isolation: systems that connect product, business, operations, and user experience.",
-        trajectoryTitle: "My path as a backend engineer",
-        trajectoryIntro:
-          "From early Java projects to working on SAP Commerce platforms in production, I have shaped my profile around systems where backend work directly affects business, product, and operations.",
+        focusTitle: "Professional focus",
+        focusBody: "My focus is Java and Spring backend engineering, with hands-on experience in SAP Commerce Cloud.",
+        trajectoryTitle: "My professional path",
+        trajectoryIntro: "I moved from SAP ABAP and initial SAP Commerce work into backend development and production incident investigation.",
         trajectoryItems: [
           {
-            title: { es: "Base Java y backend", en: "Java and backend foundation" },
+            title: {
+              es: "SAP ABAP y Commerce",
+              en: "SAP ABAP and Commerce",
+            },
             body: {
-              es: "Empecé construyendo una base sólida en Java, APIs, lógica de negocio y trabajo con bases de datos, aprendiendo a valorar la claridad del código y la mantenibilidad por encima de soluciones rápidas.",
-              en: "I started by building a solid foundation in Java, APIs, business logic, and database work, learning to value code clarity and maintainability over quick fixes.",
+              es: "En Airbus desarrollé lógica ABAP y configuré tipos, atributos y Backoffice durante mi primera etapa en SAP Commerce.",
+              en: "At Airbus I developed ABAP logic and configured types, attributes and Backoffice in my initial SAP Commerce period.",
             },
           },
           {
-            title: { es: "Plataformas enterprise", en: "Enterprise platforms" },
+            title: {
+              es: "Java y Spring",
+              en: "Java and Spring",
+            },
             body: {
-              es: "Con SAP Commerce Cloud empecé a trabajar en entornos donde el backend no es solo código: también implica modelo de datos, Backoffice, procesos, integraciones, soporte productivo y coordinación con varios equipos.",
-              en: "With SAP Commerce Cloud I started working in environments where backend is not just code: it also involves data models, Backoffice, processes, integrations, production support, and coordination across teams.",
+              es: "En Stratesys y Claro Perú trabajé en workflows, datos, APIs y funcionalidades de comercio.",
+              en: "At Stratesys and Claro Perú I worked on workflows, data, APIs and commerce features.",
             },
           },
           {
-            title: { es: "Producción, incidencias y evolución", en: "Production, incidents and evolution" },
+            title: {
+              es: "BuildingCenter",
+              en: "BuildingCenter",
+            },
             body: {
-              es: "Mi experiencia se ha ido consolidando en sistemas vivos, donde entender una incidencia, preparar un cambio seguro o explicar impacto funcional es tan importante como implementar la solución.",
-              en: "My experience has grown around live systems, where understanding an incident, preparing a safe change, or explaining functional impact is as important as implementing the solution.",
+              es: "Actualmente diseño soluciones backend, desarrollo integraciones e investigo incidencias en una plataforma en producción.",
+              en: "I currently design backend solutions, develop integrations and investigate incidents on a production platform.",
             },
           },
         ],
-        valueTitle: "Where I bring the most value",
-        valueIntro:
-          "I feel especially comfortable in contexts where backend work has a real impact on product, business, and operations.",
-        valueItems: [
-          "Systems already in production",
-          "Platform integrations",
-          "Complex business logic",
-          "Continuous functional evolution",
-          "Production support and incidents",
-          "Collaboration with QA, business, and clients",
-        ],
-        learningTitle: "How I learn and evolve",
-        learningIntro:
-          "My growth as an engineer comes from real problems, not just learning tools in isolation.",
+        valueTitle: "Areas of experience",
+        valueIntro: "Professional work in backend engineering and business platforms.",
+        valueItems: ["Java and Spring Framework", "REST and SOAP APIs", "SQL and data modeling", "Batch processing", "Incident investigation", "Manual functional validation"],
+        learningTitle: "How I keep learning",
+        learningIntro: "I start with concrete problems, review evidence and validate solutions.",
         learningItems: [
           {
-            title: { es: "Problemas reales primero", en: "Real problems first" },
+            title: {
+              es: "Investigación de incidencias",
+              en: "Incident investigation",
+            },
             body: {
-              es: "Aprendo mejor cuando tengo que entender un flujo completo, reproducir un comportamiento y encontrar una solución que no rompa lo que ya funciona.",
-              en: "I learn best when I need to understand a full flow, reproduce a behavior, and find a solution that does not break what is already working.",
+              es: "Contrasto síntomas e hipótesis con logs, Kibana, SQL y FlexibleSearch.",
+              en: "I test symptoms and hypotheses against logs, Kibana, SQL and FlexibleSearch.",
             },
           },
           {
-            title: { es: "Criterio antes que complejidad", en: "Judgment before complexity" },
+            title: {
+              es: "Soluciones y validación",
+              en: "Solutions and validation",
+            },
             body: {
-              es: "Intento elegir soluciones que sean mantenibles, entendibles por el equipo y alineadas con el contexto del producto.",
-              en: "I try to choose solutions that are maintainable, understandable by the team, and aligned with the product context.",
+              es: "Diseño el cambio y compruebo manualmente su comportamiento funcional en local antes de entregarlo a QA.",
+              en: "I design changes and manually check their functional behavior locally before handing them to QA.",
             },
           },
           {
-            title: { es: "IA como acelerador", en: "AI as an accelerator" },
-            body: {
-              es: "Uso IA para acelerar lectura de contexto, documentación e hipótesis, pero mantengo la validación técnica y funcional bajo mi responsabilidad.",
-              en: "I use AI to accelerate context reading, documentation, and hypothesis building, while keeping technical and functional validation under my responsibility.",
+            title: {
+              es: "IA como apoyo",
+              en: "AI support",
             },
-          },
-          {
-            title: { es: "Mejora continua", en: "Continuous improvement" },
             body: {
-              es: "Me interesa automatizar tareas repetitivas, documentar mejor decisiones técnicas y mejorar la calidad del proceso además del código.",
-              en: "I care about automating repetitive tasks, documenting technical decisions better, and improving process quality alongside code quality.",
+              es: "Uso IA para analizar, depurar y preparar opciones. Las decisiones y la implementación quedan bajo mi responsabilidad.",
+              en: "I use AI for analysis, debugging and preparing options. I remain responsible for decisions and implementation.",
             },
           },
         ],
-        outsideTitle: "Outside code",
-        outsideBody:
-          "Outside work, I try to keep an active and balanced life. I enjoy playing padel, following football, and spending time on personal projects or ideas that help me keep learning.",
-        outsideSecondaryBody:
-          "I believe having interests outside code helps me think with more perspective, collaborate better, and make technical decisions more calmly.",
-        technicalTitle: "Technologies and platforms I work with",
-        technicalIntro:
-          "The technologies and platforms I have worked with the longest and where I bring the most practical experience.",
-        ctaTitle: "Does this way of working fit your team?",
-        ctaBody:
-          "If you are looking for a backend profile focused on production, integrations, and business collaboration, let’s talk.",
+        outsideTitle: "Personal project",
+        outsideBody: "Flecha Extreme is a collaborative prototype using Next.js, TypeScript, Supabase and PostgreSQL. I worked on the accounting model, payment triggers, RLS policies and CI checks.",
+        outsideSecondaryBody: "The demo uses synthetic data. The school never adopted the prototype for its operations.",
+        technicalTitle: "Technologies from my professional experience",
+        technicalIntro: "Java and Spring for backend development, with SAP Commerce Cloud as a specialization.",
+        ctaTitle: "Let’s talk about backend",
+        ctaBody: "I welcome conversations about Java, Spring, integrations and product opportunities.",
       },
       contact: {
         eyebrow: "Contact",
         title: "Let's talk about backend, integrations and product",
         intro:
-          "Open to Backend Software Engineer and Java Backend Developer opportunities, especially in environments involving Java, Spring, APIs, SQL, SAP Commerce Cloud, integrations and production support.",
+          "Open to Backend Software Engineer and Java Backend Developer opportunities, especially in environments involving Java, Spring, APIs, SQL, SAP Commerce Cloud, integrations and production support. I am available for remote opportunities from Spain with international companies.",
         fitIntro: "The environments where I usually provide the most practical experience and impact.",
         fitTitle: "Best-fit opportunities",
         fitBullets: [
           "Java/Spring backend with experience in business logic, integrations and APIs.",
           "Production support, incidents and feature evolution alongside QA, business and clients.",
-          "SAP Commerce Cloud as a strong specialization without limiting my profile to SAP consulting.",
+          "SAP Commerce Cloud as a specialization in commerce backend development.",
         ],
         channelsTitle: "Contact channels",
         channelsItems: [

@@ -93,7 +93,7 @@ export default async function ContactPage({
           },
           {
             title: "SAP Commerce Cloud",
-            body: "Especialización fuerte sin limitar el perfil a consultoría SAP.",
+            body: "Desarrollo backend y configuración de plataformas de comercio.",
           },
         ]
       : [
@@ -107,7 +107,7 @@ export default async function ContactPage({
           },
           {
             title: "SAP Commerce Cloud",
-            body: "Strong specialization without limiting the profile to SAP consulting.",
+            body: "Backend development and configuration for commerce platforms.",
           },
         ];
   const channelBadges =

@@ -17,8 +17,6 @@ const tools = [
   { name: "GitHub", slug: "github", color: "#f5f7fa", iconUrl: "/tools/github.svg" },
   { name: "Postman", slug: "postman", color: "#ff6c37", iconUrl: "/tools/postman.svg" },
   { name: "Jira", slug: "jira", color: "#2684ff", iconUrl: "/tools/jira.svg" },
-  { name: "Codex", slug: "codex", color: "#f5f7fa", iconUrl: "/tools/codex.svg" },
-  { name: "Notion", slug: "notion", color: "#f5f7fa", iconUrl: "/tools/notion.svg" },
 ] satisfies readonly Tool[];
 
 function ToolItem({ name, color, iconUrl }: Tool) {

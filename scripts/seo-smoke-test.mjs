@@ -58,9 +58,46 @@ for (const locale of ["es", "en"]) {
 
   await check(`/${locale}/cv permanently redirects to its PDF`, async () => {
     const response = await fetchWithoutRedirect(`/${locale}/cv`);
+    const expectedPath = `/cv/Javier_Sanchez_Lancha_Master_CV_${locale.toUpperCase()}.pdf`;
 
     assert.equal(response.status, 308);
-    assert.match(response.headers.get("location") ?? "", /\.pdf$/);
+    assert.equal(new URL(response.headers.get("location") ?? "", baseUrl).pathname, expectedPath);
+
+    const pdf = await fetch(new URL(expectedPath, baseUrl));
+    assert.equal(pdf.status, 200);
+    assert.match(pdf.headers.get("content-type") ?? "", /^application\/pdf/);
+    assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0, 5).toString(), "%PDF-");
+  });
+
+  await check(`the legacy ${locale} CV URL permanently redirects to the master PDF`, async () => {
+    const language = locale.toUpperCase();
+    const response = await fetchWithoutRedirect(`/cv/Javier-Sanchez-Lancha-CV-${language}.pdf`);
+    const expectedPath = `/cv/Javier_Sanchez_Lancha_Master_CV_${language}.pdf`;
+
+    assert.equal(response.status, 308);
+    assert.equal(new URL(response.headers.get("location") ?? "", baseUrl).pathname, expectedPath);
+  });
+
+  await check(`/${locale} download links use the matching master CV`, async () => {
+    const expectedPath = `/cv/Javier_Sanchez_Lancha_Master_CV_${locale.toUpperCase()}.pdf`;
+    const paths = [
+      `/${locale}`,
+      `/${locale}/contact`,
+      `/${locale}/projects/buildingcenter-incidental-evolutivo`,
+      `/${locale}/projects/claro-peru-standard-customizations`,
+      `/${locale}/projects/flecha-extreme-backoffice`,
+      `/${locale}/projects/airbus-b2b-foundation`,
+    ];
+
+    for (const path of paths) {
+      const response = await fetch(new URL(path, baseUrl));
+      const html = await response.text();
+      const pdfLinks = [...html.matchAll(/<a\b[^>]*href="([^"]+\.pdf)"[^>]*>/g)].map((match) => match[1]);
+
+      assert.equal(response.status, 200, path);
+      assert.ok(pdfLinks.length > 0, `No PDF download link on ${path}`);
+      assert.ok(pdfLinks.every((link) => link === expectedPath), `Unexpected PDF link on ${path}`);
+    }
   });
 
   await check(`/${locale} exposes reachable social images`, async () => {
@@ -73,9 +110,13 @@ for (const locale of ["es", "en"]) {
 
     assert.equal(pageResponse.status, 200);
     assert.ok(imageUrls.every(Boolean), "missing Open Graph or Twitter image metadata");
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+    assert.ok(canonical, "missing canonical URL");
 
     for (const imageUrl of imageUrls) {
-      const imageResponse = await fetch(new URL(imageUrl, baseUrl));
+      const imagePath = new URL(imageUrl, baseUrl);
+      assert.equal(imagePath.origin, new URL(canonical).origin, "social image must use the canonical origin");
+      const imageResponse = await fetch(new URL(`${imagePath.pathname}${imagePath.search}`, baseUrl));
 
       assert.equal(imageResponse.status, 200, `${imageUrl} returned ${imageResponse.status}`);
       assert.match(imageResponse.headers.get("content-type") ?? "", /^image\//);

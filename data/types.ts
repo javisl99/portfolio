@@ -44,6 +44,7 @@ export interface ExperienceEntry {
   description: LocalizedString;
   cardImpact: LocalizedString;
   cardHighlights: LocalizedString[];
+  signals: LocalizedString[];
   buttonLabel: LocalizedString;
   modalSubtitle: LocalizedString;
   modalSummary: LocalizedString;
@@ -69,6 +70,9 @@ export interface ProjectFrontmatter {
   outcome: string;
   signal: string;
   year: string;
+  status: string;
+  signals: string[];
+  order: number;
   featured: boolean;
   locale: Locale;
 }

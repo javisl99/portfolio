@@ -4,21 +4,6 @@ import type { CopyCard } from "@/data/types";
 import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const previewCopy = {
-  es: [
-    "Entiendo flujo, datos afectados y riesgos antes de implementar.",
-    "Analizo síntomas, logs e hipótesis antes de definir una solución.",
-    "Traduzco impacto técnico a próximos pasos claros para QA, cliente y negocio.",
-    "La utilizo como acelerador, nunca como sustituto del criterio técnico.",
-  ],
-  en: [
-    "I understand flows, affected data, and risks before implementing.",
-    "I analyze symptoms, logs, and hypotheses before defining a solution.",
-    "I translate technical impact into clear next steps for QA, clients, and business teams.",
-    "I use it as an accelerator, never as a substitute for technical judgment.",
-  ],
-} as const;
-
 const icons = [FileSearch, Bug, MessagesSquare, Sparkles] as const;
 const accentStyles = [
   "text-indigo-300 border-indigo-500/25 bg-indigo-500/10",
@@ -54,7 +39,7 @@ export function HomeAboutPreview({ items, locale }: HomeAboutPreviewProps) {
             </div>
             <div className="mt-3.5">
               <h3 className="text-lg font-black tracking-tight text-white group-hover:text-indigo-200">{item.title[locale]}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-[0.94rem]">{previewCopy[locale][index]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-[0.94rem]">{item.body[locale]}</p>
             </div>
           </article>
         );

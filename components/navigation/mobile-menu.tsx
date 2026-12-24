@@ -27,7 +27,7 @@ export function MobileMenu({ locale }: MobileMenuProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null);
   const lastActiveElementRef = useRef<HTMLElement | null>(null);
-  const mobileLanguageLabel = locale === "es" ? "Ver en English" : "View in Spanish";
+  const mobileLanguageLabel = locale === "es" ? "Ver en inglés" : "View in Spanish";
 
   function openMenu() {
     lastActiveElementRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;

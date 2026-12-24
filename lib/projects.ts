@@ -47,7 +47,7 @@ export const getProjects = cache(async (locale: Locale): Promise<ProjectSummary[
     }),
   );
 
-  return projects.sort((left, right) => Number(right.year) - Number(left.year));
+  return projects.sort((left, right) => left.order - right.order);
 });
 
 export async function getFeaturedProjects(locale: Locale) {

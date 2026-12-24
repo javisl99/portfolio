@@ -18,8 +18,8 @@ const evidenceItems = [
     accent: "border-purple-400/25 bg-purple-500/10 text-purple-300",
     title: { es: "Flujos de negocio", en: "Business flows" },
     body: {
-      es: "Checkout, pricing, stock y lógica de producto conectada con necesidades reales.",
-      en: "Checkout, pricing, stock, and product logic connected to real business needs.",
+      es: "Carrito, catálogo, precios y reglas de negocio en plataformas de comercio.",
+      en: "Cart, catalog, pricing and business rules in commerce platforms.",
     },
   },
   {
@@ -34,7 +34,7 @@ const evidenceItems = [
   {
     icon: ShieldCheck,
     accent: "border-emerald-400/25 bg-emerald-500/10 text-emerald-300",
-    title: { es: "Entrega segura", en: "Safe delivery" },
+    title: { es: "Validación local", en: "Local validation" },
     body: {
       es: "Pruebas locales, revisión del estándar y validación antes de pasar a QA.",
       en: "Local testing, standard review, and validation before handing work to QA.",
@@ -56,8 +56,8 @@ export function ProjectEvidenceMap({ locale }: { locale: Locale }) {
             </h2>
             <p className="mt-3 text-sm leading-7 text-slate-300 sm:text-base">
               {locale === "es"
-                ? "Cada caso combina una zona del sistema, una decisión backend y una forma concreta de proteger la entrega."
-                : "Each case combines a system area, a backend decision, and a concrete way to protect delivery."}
+                ? "Cada caso presenta el contexto, una decisión técnica y el resultado disponible."
+                : "Each case presents its context, a technical decision and the available outcome."}
             </p>
           </div>
 

@@ -13,7 +13,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
   const cvHref = getCvFilePath(locale);
   const cvDownloadName = getCvDownloadName(locale);
   const highlightIcons = [Verified, Coffee, Layers3, Sparkles, Verified];
-  const heroTitleSecondary = locale === "es" ? "Java, Spring & SAP Commerce Cloud" : "Java, Spring & SAP Commerce Cloud";
+  const heroTitleSecondary = "Java & Spring";
 
   return (
     <section className="relative overflow-hidden pb-12 pt-8 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-24" id="top">
@@ -54,16 +54,16 @@ export function HomeHero({ locale }: { locale: Locale }) {
 
             {/* Primary actions */}
             <div className="grid grid-cols-3 gap-2 pt-2 sm:flex sm:flex-wrap sm:gap-3 lg:flex-nowrap">
-              <ButtonLink className="w-full min-w-0 px-2 py-3.5 text-[0.68rem] sm:w-auto sm:px-4 sm:text-base" href={localizePath(locale, "/projects")} variant="primary">
+              <ButtonLink className="w-full min-w-0 gap-1 whitespace-normal px-1.5 py-3.5 text-center text-[0.68rem] leading-tight sm:w-auto sm:gap-2 sm:whitespace-nowrap sm:px-4 sm:text-base" href={localizePath(locale, "/projects")} variant="primary">
                 <ArrowDown className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                 <span>{locale === "es" ? "Proyectos" : "Projects"}</span>
               </ButtonLink>
-              <ButtonLink className="w-full min-w-0 px-2 py-3.5 text-[0.68rem] sm:w-auto sm:px-4 sm:text-base" href={localizePath(locale, "/contact")} variant="secondary">
+              <ButtonLink className="w-full min-w-0 gap-1 whitespace-normal px-1.5 py-3.5 text-center text-[0.68rem] leading-tight sm:w-auto sm:gap-2 sm:whitespace-nowrap sm:px-4 sm:text-base" href={localizePath(locale, "/contact")} variant="secondary">
                 <Mail className="h-3.5 w-3.5 shrink-0 text-indigo-400 sm:h-4 sm:w-4" />
                 {copy.ctas.contact}
               </ButtonLink>
               <ButtonLink
-                className="w-full min-w-0 px-2 py-3.5 text-[0.68rem] sm:w-auto sm:px-4 sm:text-base"
+                className="w-full min-w-0 gap-1 whitespace-normal px-1.5 py-3.5 text-center text-[0.68rem] leading-tight sm:w-auto sm:gap-2 sm:whitespace-nowrap sm:px-4 sm:text-base"
                 download={cvDownloadName}
                 href={cvHref}
                 target="_blank"
