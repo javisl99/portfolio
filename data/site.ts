@@ -661,7 +661,7 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
           eyebrow: "Contacto",
           title: "Hablemos de backend, integraciones y producto",
           intro:
-            "Abierto a oportunidades Backend Software Engineer y Java Backend Developer, especialmente en entornos con Java, Spring, APIs, SQL, SAP Commerce Cloud, integraciones y soporte productivo.",
+            "Abierto a oportunidades Backend Software Engineer y Java Backend Developer, especialmente en entornos con Java, Spring, APIs, SQL, SAP Commerce Cloud, integraciones y soporte productivo. Estoy disponible para oportunidades remotas desde España en empresas internacionales.",
           fitIntro: "Los entornos donde más experiencia práctica y valor suelo aportar.",
           fitTitle: "Oportunidades especialmente alineadas",
           fitBullets: [
@@ -1198,7 +1198,7 @@ export const siteCopy: Record<Locale, SiteLocaleCopy> = {
         eyebrow: "Contact",
         title: "Let's talk about backend, integrations and product",
         intro:
-          "Open to Backend Software Engineer and Java Backend Developer opportunities, especially in environments involving Java, Spring, APIs, SQL, SAP Commerce Cloud, integrations and production support.",
+          "Open to Backend Software Engineer and Java Backend Developer opportunities, especially in environments involving Java, Spring, APIs, SQL, SAP Commerce Cloud, integrations and production support. I am available for remote opportunities from Spain with international companies.",
         fitIntro: "The environments where I usually provide the most practical experience and impact.",
         fitTitle: "Best-fit opportunities",
         fitBullets: [

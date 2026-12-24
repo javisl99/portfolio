@@ -69,6 +69,15 @@ for (const locale of ["es", "en"]) {
     assert.equal(Buffer.from(await pdf.arrayBuffer()).subarray(0, 5).toString(), "%PDF-");
   });
 
+  await check(`the legacy ${locale} CV URL permanently redirects to the master PDF`, async () => {
+    const language = locale.toUpperCase();
+    const response = await fetchWithoutRedirect(`/cv/Javier-Sanchez-Lancha-CV-${language}.pdf`);
+    const expectedPath = `/cv/Javier_Sanchez_Lancha_Master_CV_${language}.pdf`;
+
+    assert.equal(response.status, 308);
+    assert.equal(new URL(response.headers.get("location") ?? "", baseUrl).pathname, expectedPath);
+  });
+
   await check(`/${locale} download links use the matching master CV`, async () => {
     const expectedPath = `/cv/Javier_Sanchez_Lancha_Master_CV_${locale.toUpperCase()}.pdf`;
     const paths = [

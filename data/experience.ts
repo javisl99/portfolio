@@ -61,7 +61,7 @@ export const experienceEntries: ExperienceEntry[] = [
     focusAreas: ["Backend Engineering", "Batch Processing", "Integrations", "Production Incident Investigation"],
   },
   {
-    id: "minsait-sap-commerce-cloud",
+    id: "minsait-sap-commerce-on-premises",
     signals: [localized("Prelanzamiento", "Pre-launch"), localized("B2B", "B2B"), localized("Solr", "Solr")],
     badge: localized("Proyecto previo al lanzamiento", "Pre-launch project"),
     period: localized("Enero 2024 – Junio 2024", "January 2024 – June 2024"),
@@ -97,7 +97,7 @@ export const experienceEntries: ExperienceEntry[] = [
       localized("Configuré Backoffice y trabajé en la indexación con Solr.", "Configured Backoffice and worked on Solr indexing."),
       localized("Colaboré en la configuración de servidores de QA y de producción previstos y en la preparación de despliegues con Kubernetes.", "Helped configure QA and planned production servers and prepare Kubernetes-based deployments."),
     ],
-    stack: ["Java", "Spring Framework", "SAP Commerce Cloud", "Accelerator Storefront", "Backoffice", "Solr", "Kubernetes"],
+    stack: ["Java", "Spring Framework", "SAP Commerce (on-premises)", "Accelerator Storefront", "Backoffice", "Solr", "Kubernetes"],
     modalImpact: localized(
       "El proyecto estaba avanzado al salir de la etapa, con funcionalidades B2B implementadas. Durante ese periodo no llegó a producción.",
       "The project was at an advanced stage when I left, with B2B features implemented. It did not reach production during my time on it.",

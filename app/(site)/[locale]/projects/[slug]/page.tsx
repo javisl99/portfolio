@@ -159,7 +159,9 @@ export default async function ProjectDetailPage({
             </p>
             <div className="mt-2.5 grid gap-2 text-sm text-slate-200 sm:grid-cols-2">
               <div className="rounded-[1.15rem] bg-white/[0.04] px-4 py-3">
-                <p className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-slate-400">{locale === "es" ? "Año" : "Year"}</p>
+                <p className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-slate-400">
+                  {project.slug === "buildingcenter-incidental-evolutivo" ? (locale === "es" ? "Periodo" : "Period") : (locale === "es" ? "Año" : "Year")}
+                </p>
                 <p className="mt-1 font-semibold text-white">{project.year}</p>
               </div>
               <div className="rounded-[1.15rem] bg-white/[0.04] px-4 py-3">
@@ -178,7 +180,7 @@ export default async function ProjectDetailPage({
           </div>
           <div className="rounded-[1.25rem] border border-[#60a5fa]/16 bg-[linear-gradient(135deg,rgba(18,39,82,0.9),rgba(24,35,76,0.94))] p-4">
             <p className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-[#bcd1ff]">
-              {locale === "es" ? "Qué evaluaría un recruiter aquí" : "What a recruiter can assess here"}
+              {locale === "es" ? "Aspectos técnicos destacados" : "Technical highlights"}
             </p>
             <p className="mt-2 text-sm leading-6 text-white sm:leading-7">{project.signal}</p>
           </div>
